@@ -120,6 +120,7 @@ html, body {
 .icon-btn:hover { border-color: #7cf0b0; background: rgba(18, 46, 54, 0.92); }
 .icon-btn:active { transform: scale(0.92); }
 .icon-btn.muted { color: #6b8888; opacity: 0.7; }
+#btn-help { font-size: 13px; font-weight: 800; }
 
 /* ===== 顶部右上：波次 + 小地图 ===== */
 .hud-top-right {
@@ -970,6 +971,205 @@ html, body {
 .wc-name { font-size: 14px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
 .wc-desc { font-size: 11px; color: #bee4dc; line-height: 1.4; }
 
+/* ===== 进游戏前 4 步分步教学浮层 ===== */
+.tutorial-overlay {
+  z-index: 45;
+  background: rgba(4, 12, 18, 0.8);
+}
+
+.tutorial-box {
+  width: min(580px, 92%);
+  max-height: 88%;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, rgba(11, 30, 38, 0.97), rgba(6, 17, 23, 0.98));
+  border: 1.5px solid rgba(132, 240, 206, 0.62);
+  border-radius: 8px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.84), 0 0 28px rgba(94, 224, 188, 0.2);
+}
+
+.tut-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(124, 214, 194, 0.22);
+}
+
+.tut-badge {
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(20, 68, 58, 0.9);
+  border: 1px solid #76f0c0;
+  color: #a6ffd8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.tut-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tut-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(122, 174, 172, 0.32);
+  border: 1px solid rgba(132, 224, 200, 0.45);
+  transition: transform 0.16s, background 0.16s;
+}
+
+.tut-dot.active {
+  background: #84ffca;
+  box-shadow: 0 0 8px #84ffca;
+  transform: scale(1.22);
+}
+
+.tut-dot.done {
+  background: #429c82;
+}
+
+.tut-skip-btn {
+  padding: 3px 9px;
+  background: transparent;
+  border: 1px solid rgba(134, 194, 186, 0.36);
+  border-radius: 3px;
+  color: #9ec9c0;
+  font-size: 11px;
+  cursor: pointer;
+}
+.tut-skip-btn:hover { border-color: #82f0c8; color: #e8fff6; }
+
+.tut-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 4px;
+  min-height: 128px;
+}
+
+.tut-visual {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 45%, rgba(24, 62, 72, 0.85), rgba(7, 19, 25, 0.94));
+  border: 1.5px solid rgba(126, 224, 198, 0.36);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  text-align: center;
+}
+
+.tv-row { display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+
+.tv-key {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 50%;
+  background: #102d36;
+  border: 1.5px solid #7cf2c4;
+  color: #e2fff5;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tv-key.gold { border-color: #ffd96e; color: #ffedae; }
+.tv-key.cyan { border-color: #79f2ff; color: #ccfaff; box-shadow: 0 0 10px rgba(120, 242, 255, 0.45); }
+.tv-key.fire { border-color: #ff8c38; background: #4a1e10; color: #ffe699; box-shadow: 0 0 14px rgba(255, 114, 38, 0.72); }
+.tv-key.boss { border-color: #ff6b8b; background: #451226; color: #ffd4df; box-shadow: 0 0 12px rgba(255, 76, 120, 0.55); }
+
+.tv-pill {
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(18, 56, 52, 0.9);
+  border: 1px solid #6cf2b4;
+  color: #a8ffd6;
+}
+.tv-pill.gold { background: rgba(74, 54, 14, 0.9); border-color: #ffd56b; color: #ffe89e; }
+.tv-pill.talisman { background: linear-gradient(180deg, #ffe58f, #e5a332); border-color: #fff3c4; color: #401406; }
+.tv-pill.purple { background: rgba(66, 30, 108, 0.9); border-color: #cf9eff; color: #eedbff; }
+
+.tv-sub {
+  font-size: 10px;
+  color: #9ed4c9;
+  font-weight: 700;
+}
+
+.tut-content {
+  flex: 1;
+  text-align: left;
+}
+
+.tut-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #effff9;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.tut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #c2e5dc;
+  line-height: 1.5;
+}
+
+.tut-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.tut-bullet {
+  width: 6px;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #7cf5be;
+  flex-shrink: 0;
+}
+
+.tut-item b { color: #ffe68e; font-weight: 800; }
+
+.tut-footer {
+  display: flex;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid rgba(124, 214, 194, 0.2);
+}
+
+.tut-spacer { flex: 1; }
+
+.tut-nav-btn {
+  padding: 7px 15px;
+  background: rgba(16, 40, 48, 0.9);
+  border: 1px solid rgba(132, 224, 200, 0.45);
+  border-radius: 4px;
+  color: #c8ece3;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tut-nav-btn.hidden { display: none; }
+.tut-nav-btn:hover { border-color: #82f0c8; color: #ffffff; }
+
 .overlay-card {
   padding: 20px 30px;
   background: rgba(10, 26, 33, 0.94);
@@ -1140,6 +1340,15 @@ html, body {
   .wc-icon { width: 38px; height: 38px; margin: 2px 0 4px; }
   .wc-name { font-size: 12px; }
   .wc-desc { font-size: 10px; line-height: 1.3; }
+
+  /* 矮横屏手机教学浮层紧凑自适应（绝不溢出） */
+  .tutorial-box { padding: 10px 14px; width: min(540px, 94%); }
+  .tut-top { padding-bottom: 7px; }
+  .tut-body { padding: 10px 2px; gap: 12px; min-height: 102px; }
+  .tut-visual { width: 92px; height: 92px; padding: 6px; }
+  .tut-title { font-size: 15px; margin-bottom: 5px; }
+  .tut-list { font-size: 11px; gap: 5px; line-height: 1.4; }
+  .tut-footer { padding-top: 8px; }
 }
 
 #stage-shell.force-landscape .joystick-zone { display: flex; }
@@ -1176,6 +1385,7 @@ html, body {
             <path d="M8 2.5A5.5 5.5 0 1 0 13.3 9.5h-1.6A4 4 0 1 1 8 4v2l3.2-2.6L8 .8v1.7z"/>
           </svg>
         </button>
+        <button id="btn-help" class="icon-btn" title="玩法教学" aria-label="玩法教学">?</button>
       </div>
 
       <!-- 右上：波次信息 + 紧凑小地图 -->
@@ -1333,6 +1543,36 @@ html, body {
           <div class="wm-title">掌天灵液 · 法宝临时化形</div>
           <div class="wm-sub">时停择宝 · 择一化形灵宝御敌（持续 22 秒，可点击或按 1 / 2 / 3）</div>
           <div id="weapon-choices" class="weapon-choices"></div>
+        </div>
+      </div>
+
+      <!-- 进游戏前 4 步分步教学说明浮层（完成或跳过后开始斗法并响起古风配乐） -->
+      <div id="tutorial-overlay" class="overlay tutorial-overlay">
+        <div class="tutorial-box">
+          <div class="tut-top">
+            <div class="tut-badge" id="tut-step-badge">第 1 / 4 步</div>
+            <div class="tut-dots" id="tut-dots">
+              <span class="tut-dot active"></span>
+              <span class="tut-dot"></span>
+              <span class="tut-dot"></span>
+              <span class="tut-dot"></span>
+            </div>
+            <button id="btn-tut-skip" class="tut-skip-btn">跳过直入</button>
+          </div>
+
+          <div class="tut-body">
+            <div class="tut-visual" id="tut-visual"></div>
+            <div class="tut-content">
+              <div class="tut-title" id="tut-title">御剑走位与三大神通</div>
+              <div class="tut-list" id="tut-list"></div>
+            </div>
+          </div>
+
+          <div class="tut-footer">
+            <button id="btn-tut-prev" class="tut-nav-btn hidden">上一步</button>
+            <div class="tut-spacer"></div>
+            <button id="btn-tut-next" class="primary-btn tut-next-btn">下一步</button>
+          </div>
         </div>
       </div>
 
@@ -2854,6 +3094,53 @@ html, body {
   const PERFECT_WINDOW = 0.30;
   const TIME_STOP_SEC = 0.30;
 
+  // 进游戏前 4 步分步教学内容（凡人修仙传世界观）
+  const TUTORIAL_STEPS = [
+    {
+      title: '御剑走位与三大神通',
+      visual: `
+        <div class="tv-row"><span class="tv-key">Q</span><span class="tv-key">W</span><span class="tv-key gold">R</span></div>
+        <div class="tv-sub">手机摇杆 / 电脑点击</div>
+        <span class="tv-pill">靠近自动御剑</span>`,
+      lines: [
+        '<b>走位操作</b>：手机拖动<b>左下大摇杆</b>游走，电脑直接<b>点击地面</b>移动；靠近魔修时身后青竹剑会自动御剑攻敌。',
+        '<b>三大神通</b>：<b>Q 青竹蜂云</b>（穿透三剑）、<b>W 辟邪神雷</b>（范围落雷眩晕）、<b>R 大庚剑阵</b>（护盾 + 8 剑齐射）。'
+      ]
+    },
+    {
+      title: '罗烟步与 0.3 秒完美闪避',
+      visual: `
+        <div class="tv-row"><span class="tv-key cyan" style="width:36px;height:36px;font-size:15px;">E</span></div>
+        <span class="tv-pill">±0.3秒 时停</span>
+        <div class="tv-sub">2 层独立充能</div>`,
+      lines: [
+        '<b>E 罗烟步</b>默认拥有 <b>2 层独立冷却存能</b>，瞬移拉扯并在原位留下引爆火符。',
+        '在<b>受击前 0.3 秒</b>闪离危险、或<b>刚受击后 0.3 秒内</b>闪避化影（自动返还伤势），将触发<b>完美闪避</b>：全局 <b>0.3 秒时停</b>并立即 <b>掌天命盘 +1</b>！'
+      ]
+    },
+    {
+      title: '掌天命盘 · 祭符与法宝化形',
+      visual: `
+        <div class="tv-row"><span class="tv-key fire" style="width:34px;height:34px;font-size:11px;">命盘</span><span class="tv-pill talisman">祭符</span></div>
+        <div class="tv-row"><span class="tv-pill">增益</span><span class="tv-pill gold">效果</span><span class="tv-pill purple">化形</span></div>`,
+      lines: [
+        '<b>获取次数</b>：击杀 3 敌、每 18 秒或完美闪避均会充能右侧<b>掌天命盘</b>（按<b>空格</b>或点击转动；攒满 <b>5 次</b>命盘会燃起烈焰！）。',
+        '可抽得<b>增益功法</b>、<b>普攻进化特效</b>、明黄立体的<b>「点击祭符」</b>消耗符，以及<b>时停三选一「法宝临时化形」</b>；点底部<b>「机缘」</b>可随时翻看掌天录。'
+      ]
+    },
+    {
+      title: '血色禁地 · 斩灭黑煞教主',
+      visual: `
+        <div class="tv-row"><span class="tv-key boss" style="width:38px;height:38px;font-size:12px;">BOSS</span></div>
+        <span class="tv-pill purple">二阶血煞暴怒</span>
+        <div class="tv-sub">躲红圈 · 抓时停</div>`,
+      lines: [
+        '第 1 波先清理 <b>3 名外围魔修</b>热身积攒机缘，第 2 波即直面强敌 <b>黑煞教主 · 血凝煞尊</b>！',
+        '黑煞教主拥有<b>超大范围血煞巨环、十字贯空光刃与九幽魔陨</b>，看清地上红紫预警用罗烟步完美闪避、祭符与化形灵宝破阵！'
+      ]
+    }
+  ];
+
   function dist(ax, ay, bx, by) {
     return Math.hypot(bx - ax, by - ay);
   }
@@ -2988,6 +3275,14 @@ html, body {
       this.codexModal = document.getElementById('fate-codex-modal');
       this.codexBodyEl = document.getElementById('codex-body');
       this.codexCountEl = document.getElementById('codex-count');
+      this.tutorialOverlay = document.getElementById('tutorial-overlay');
+      this.tutStepBadgeEl = document.getElementById('tut-step-badge');
+      this.tutDotsEl = document.getElementById('tut-dots');
+      this.tutVisualEl = document.getElementById('tut-visual');
+      this.tutTitleEl = document.getElementById('tut-title');
+      this.tutListEl = document.getElementById('tut-list');
+      this.tutPrevBtn = document.getElementById('btn-tut-prev');
+      this.tutNextBtn = document.getElementById('btn-tut-next');
       this.bannerEl = document.getElementById('banner-toast');
       this.hintEl = document.getElementById('hint-tip');
 
@@ -3080,12 +3375,52 @@ html, body {
       this.hintDismissed = false;
 
       drawSkillIcons();
+      this.tutorialOpen = true;
+      this.tutorialStep = 0;
       this.bindEvents();
       this.handleResize();
       this.resetRun();
+      this.openTutorial(0);
 
       this.lastFrame = performance.now();
       requestAnimationFrame(ts => this.loop(ts));
+    }
+
+    openTutorial(stepIndex) {
+      this.tutorialOpen = true;
+      this.tutorialStep = clamp(stepIndex || 0, 0, TUTORIAL_STEPS.length - 1);
+      this.pointerDown = false;
+      this.resetJoystick();
+      this.renderTutorialStep();
+      if (this.tutorialOverlay) this.tutorialOverlay.classList.remove('hidden');
+    }
+
+    closeTutorial() {
+      this.tutorialOpen = false;
+      if (this.tutorialOverlay) this.tutorialOverlay.classList.add('hidden');
+      global.SFX.init();
+    }
+
+    renderTutorialStep() {
+      const idx = this.tutorialStep;
+      const step = TUTORIAL_STEPS[idx];
+      if (!step || !this.tutTitleEl) return;
+
+      this.tutStepBadgeEl.textContent = `第 ${idx + 1} / ${TUTORIAL_STEPS.length} 步`;
+      this.tutVisualEl.innerHTML = step.visual;
+      this.tutTitleEl.textContent = step.title;
+      this.tutListEl.innerHTML = step.lines
+        .map(line => `<div class="tut-item"><span class="tut-bullet"></span><div>${line}</div></div>`)
+        .join('');
+
+      const dots = this.tutDotsEl.children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle('active', i === idx);
+        dots[i].classList.toggle('done', i < idx);
+      }
+
+      this.tutPrevBtn.classList.toggle('hidden', idx === 0);
+      this.tutNextBtn.textContent = idx === TUTORIAL_STEPS.length - 1 ? '踏入禁地 · 开战' : '下一步';
     }
 
     resetRun() {
@@ -3231,7 +3566,7 @@ html, body {
     }
 
     triggerWheelSpin() {
-      if (this.gameOver || this.weaponPickPause || this.codexOpen || this.wheel.spinning || this.wheel.spins <= 0) return;
+      if (this.gameOver || this.weaponPickPause || this.codexOpen || this.tutorialOpen || this.wheel.spinning || this.wheel.spins <= 0) return;
       this.wheel.spins -= 1;
       this.wheel.spinning = true;
       this.wheel.spinTimer = 0.46;
@@ -3420,7 +3755,7 @@ html, body {
     }
 
     openCodexModal() {
-      if (this.gameOver || this.weaponPickPause) return;
+      if (this.gameOver || this.weaponPickPause || this.tutorialOpen) return;
       this.codexOpen = true;
       this.pointerDown = false;
       this.resetJoystick();
@@ -3519,7 +3854,7 @@ html, body {
     }
 
     useTalismanByIndex(idx) {
-      if (this.gameOver || this.weaponPickPause || this.codexOpen || idx < 0 || idx >= this.talismanOrder.length) return;
+      if (this.gameOver || this.weaponPickPause || this.codexOpen || this.tutorialOpen || idx < 0 || idx >= this.talismanOrder.length) return;
       const id = this.talismanOrder[idx];
       if (!id || !this.talismanCounts[id]) return;
 
@@ -3757,7 +4092,7 @@ html, body {
         // 阻止 iOS Safari / 微信内置浏览器快速连续点击触发页面放大
         if (now - lastTouchEndAt <= 340) {
           const target = e.target;
-          if (!target || !target.closest('#btn-mute, #btn-restart, #btn-retry, #btn-force-landscape, #btn-fate-codex, #btn-close-codex')) {
+          if (!target || !target.closest('#btn-mute, #btn-restart, #btn-help, #btn-retry, #btn-force-landscape, #btn-fate-codex, #btn-close-codex, #btn-tut-prev, #btn-tut-next, #btn-tut-skip')) {
             e.preventDefault();
           }
         }
@@ -3769,7 +4104,7 @@ html, body {
         this.joystickZoneEl.addEventListener('pointerdown', e => {
           e.stopPropagation();
           e.preventDefault();
-          if (this.gameOver || this.weaponPickPause || this.codexOpen) return;
+          if (this.gameOver || this.weaponPickPause || this.codexOpen || this.tutorialOpen) return;
           global.SFX.init();
           this.dismissHint();
           this.joy.active = true;
@@ -3801,7 +4136,7 @@ html, body {
       this.canvas.addEventListener('contextmenu', e => e.preventDefault());
 
       this.canvas.addEventListener('pointerdown', e => {
-        if (this.gameOver || this.weaponPickPause || this.codexOpen) return;
+        if (this.gameOver || this.weaponPickPause || this.codexOpen || this.tutorialOpen) return;
         global.SFX.init();
         this.dismissHint();
         const w = this.clientToWorld(e.clientX, e.clientY);
@@ -3821,7 +4156,7 @@ html, body {
         const w = this.clientToWorld(e.clientX, e.clientY);
         this.pointerWorld = w;
         this.hasMousePos = true;
-        if (this.pointerDown && !this.gameOver && !this.weaponPickPause && !this.codexOpen && !this.isMobileJoystickActive()) {
+        if (this.pointerDown && !this.gameOver && !this.weaponPickPause && !this.codexOpen && !this.tutorialOpen && !this.isMobileJoystickActive()) {
           this.handleGroundOrEnemyTap(w.x, w.y, false);
         }
       });
@@ -3833,7 +4168,7 @@ html, body {
       this.skillEls.forEach((el, idx) => {
         el.slot.addEventListener('pointerdown', e => {
           e.stopPropagation(); e.preventDefault();
-          if (this.gameOver || this.weaponPickPause || this.codexOpen) return;
+          if (this.gameOver || this.weaponPickPause || this.codexOpen || this.tutorialOpen) return;
           global.SFX.init(); this.dismissHint();
           this.castSkill(idx, false);
         });
@@ -3841,9 +4176,39 @@ html, body {
 
       this.wheelBtnEl.addEventListener('pointerdown', e => {
         e.stopPropagation(); e.preventDefault();
-        if (this.gameOver || this.weaponPickPause || this.codexOpen) return;
+        if (this.gameOver || this.weaponPickPause || this.codexOpen || this.tutorialOpen) return;
         global.SFX.init(); this.dismissHint();
         this.triggerWheelSpin();
+      });
+
+      // 4 步进游戏前教学按钮控制
+      this.tutPrevBtn.addEventListener('pointerdown', e => {
+        e.stopPropagation(); e.preventDefault();
+        if (this.tutorialStep > 0) {
+          this.tutorialStep -= 1;
+          this.renderTutorialStep();
+        }
+      });
+      this.tutNextBtn.addEventListener('pointerdown', e => {
+        e.stopPropagation(); e.preventDefault();
+        global.SFX.init();
+        if (this.tutorialStep < TUTORIAL_STEPS.length - 1) {
+          this.tutorialStep += 1;
+          this.renderTutorialStep();
+        } else {
+          this.closeTutorial();
+        }
+      });
+      document.getElementById('btn-tut-skip').addEventListener('pointerdown', e => {
+        e.stopPropagation(); e.preventDefault();
+        this.closeTutorial();
+      });
+      document.getElementById('btn-help').addEventListener('click', () => {
+        global.SFX.init();
+        if (!this.weaponPickPause && !this.gameOver) {
+          this.closeCodexModal();
+          this.openTutorial(0);
+        }
       });
 
       // 二级菜单【卦录】开关
@@ -3863,6 +4228,26 @@ html, body {
       });
 
       window.addEventListener('keydown', e => {
+        if (this.tutorialOpen) {
+          if (e.code === 'ArrowRight' || e.code === 'Enter' || e.code === 'Space') {
+            e.preventDefault();
+            global.SFX.init();
+            if (this.tutorialStep < TUTORIAL_STEPS.length - 1) {
+              this.tutorialStep += 1;
+              this.renderTutorialStep();
+            } else {
+              this.closeTutorial();
+            }
+          } else if (e.code === 'ArrowLeft' && this.tutorialStep > 0) {
+            e.preventDefault();
+            this.tutorialStep -= 1;
+            this.renderTutorialStep();
+          } else if (e.code === 'Escape') {
+            e.preventDefault();
+            this.closeTutorial();
+          }
+          return;
+        }
         if (this.codexOpen) {
           if (e.code === 'Escape' || e.code === 'Tab') { e.preventDefault(); this.closeCodexModal(); }
           return;
@@ -4553,7 +4938,14 @@ html, body {
     }
 
     update(dt) {
-      // 抽出临时武器选择或查看二级卦录期间：完整时停暂停！
+      // 教学说明、抽出临时武器选择或查看二级掌天录期间：保持背景水流微动，战斗完整暂停！
+      if (this.tutorialOpen) {
+        this.time += dt;
+        this.map.update(dt * 0.5);
+        this.renderWheelCanvas();
+        this.renderWheelFlameCanvas(dt);
+        return;
+      }
       if (this.weaponPickPause || this.codexOpen) {
         this.renderWheelCanvas();
         this.renderWheelFlameCanvas(dt);
