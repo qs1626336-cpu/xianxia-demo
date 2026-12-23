@@ -70,7 +70,7 @@ html, body {
   cursor: crosshair;
 }
 
-/* ===== 顶部左上（清爽精简） ===== */
+/* ===== 顶部左上 ===== */
 .hud-top-left {
   position: absolute;
   top: 10px;
@@ -117,21 +117,11 @@ html, body {
   cursor: pointer;
 }
 
-.icon-btn:hover {
-  border-color: #7cf0b0;
-  background: rgba(18, 46, 54, 0.92);
-}
+.icon-btn:hover { border-color: #7cf0b0; background: rgba(18, 46, 54, 0.92); }
+.icon-btn:active { transform: scale(0.92); }
+.icon-btn.muted { color: #6b8888; opacity: 0.7; }
 
-.icon-btn:active {
-  transform: scale(0.92);
-}
-
-.icon-btn.muted {
-  color: #6b8888;
-  opacity: 0.7;
-}
-
-/* ===== 顶部右上：波次信息 + 小地图 ===== */
+/* ===== 顶部右上：波次 + 小地图 ===== */
 .hud-top-right {
   position: absolute;
   top: 10px;
@@ -153,23 +143,9 @@ html, body {
   text-align: right;
 }
 
-.wave-title {
-  font-size: 12px;
-  font-weight: 700;
-  color: #e6f9f2;
-  letter-spacing: 0.6px;
-}
-
-.wave-sub {
-  margin-top: 2px;
-  font-size: 11px;
-  color: #93c9bd;
-}
-
-#hud-kill-charge {
-  color: #ffe28c;
-  font-weight: 600;
-}
+.wave-title { font-size: 12px; font-weight: 700; color: #e6f9f2; letter-spacing: 0.6px; }
+.wave-sub { margin-top: 2px; font-size: 11px; color: #93c9bd; }
+#hud-kill-charge { color: #ffe28c; font-weight: 600; }
 
 #minimap-canvas {
   display: block;
@@ -194,9 +170,7 @@ html, body {
   text-align: center;
 }
 
-.boss-hud.hidden {
-  display: none;
-}
+.boss-hud.hidden { display: none; }
 
 .boss-title-row {
   display: flex;
@@ -208,18 +182,8 @@ html, body {
   flex-wrap: wrap;
 }
 
-.boss-name {
-  font-size: 14px;
-  font-weight: 800;
-  color: #ffe6ea;
-  letter-spacing: 1.4px;
-}
-
-.boss-sub {
-  font-size: 10px;
-  color: #e4a3b4;
-}
-
+.boss-name { font-size: 14px; font-weight: 800; color: #ffe6ea; letter-spacing: 1.4px; }
+.boss-sub { font-size: 10px; color: #e4a3b4; }
 .boss-phase-badge {
   padding: 1px 6px;
   border-radius: 3px;
@@ -229,10 +193,7 @@ html, body {
   font-size: 10px;
   font-weight: 800;
 }
-
-.boss-phase-badge.hidden {
-  display: none;
-}
+.boss-phase-badge.hidden { display: none; }
 
 .boss-bar-frame {
   position: relative;
@@ -269,16 +230,10 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
-.overlay-actions {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
 /* ===== 中央轻提示横幅 ===== */
 .banner-toast {
   position: absolute;
-  top: 11%;
+  top: 12%;
   left: 50%;
   transform: translate(-50%, -8px);
   padding: 5px 22px;
@@ -297,10 +252,7 @@ html, body {
   white-space: nowrap;
 }
 
-.banner-toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
+.banner-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ===== 分类标签色 ===== */
 .fate-cat-tag {
@@ -313,26 +265,11 @@ html, body {
   letter-spacing: 0.4px;
   flex-shrink: 0;
 }
+.fate-cat-tag.cat-buff { background: rgba(18, 68, 56, 0.94); border: 1px solid #6cf2b4; color: #9effd2; }
+.fate-cat-tag.cat-effect { background: rgba(74, 54, 14, 0.94); border: 1px solid #ffd56b; color: #ffe89e; }
+.fate-cat-tag.cat-talisman { background: rgba(84, 34, 18, 0.94); border: 1px solid #ff9e59; color: #ffc896; }
 
-.fate-cat-tag.cat-buff {
-  background: rgba(18, 68, 56, 0.94);
-  border: 1px solid #6cf2b4;
-  color: #9effd2;
-}
-
-.fate-cat-tag.cat-effect {
-  background: rgba(74, 54, 14, 0.94);
-  border: 1px solid #ffd56b;
-  color: #ffe89e;
-}
-
-.fate-cat-tag.cat-talisman {
-  background: rgba(84, 34, 18, 0.94);
-  border: 1px solid #ff9e59;
-  color: #ffc896;
-}
-
-/* ===== 左下：临时武器倒计时 + 符箓类 + 血盾条 ===== */
+/* ===== 左下：临时武器倒计时 + 血盾条 ===== */
 .hud-bottom-left {
   position: absolute;
   left: 14px;
@@ -353,138 +290,15 @@ html, body {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.55), 0 0 12px rgba(176, 130, 255, 0.28);
 }
 
-.weapon-active-bar.hidden {
-  display: none;
-}
+.weapon-active-bar.hidden { display: none; }
+.wab-top { display: flex; align-items: center; gap: 5px; font-size: 11px; margin-bottom: 4px; }
+.wab-tag { padding: 1px 5px; border-radius: 2px; font-size: 9px; font-weight: 800; background: rgba(110, 62, 180, 0.65); color: #efe2ff; }
+.wab-name { font-weight: 800; color: #fff6d6; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wab-time { font-weight: 800; color: #9bf2ff; font-variant-numeric: tabular-nums; }
+.wab-track { height: 4px; background: rgba(255, 255, 255, 0.14); border-radius: 2px; overflow: hidden; }
+.wab-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #9b7bff, #7cf5ff); transition: width 0.08s linear; }
 
-.wab-top {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  margin-bottom: 4px;
-}
-
-.wab-tag {
-  padding: 1px 5px;
-  border-radius: 2px;
-  font-size: 9px;
-  font-weight: 800;
-  background: rgba(110, 62, 180, 0.65);
-  color: #efe2ff;
-}
-
-.wab-name {
-  font-weight: 800;
-  color: #fff6d6;
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.wab-time {
-  font-weight: 800;
-  color: #9bf2ff;
-  font-variant-numeric: tabular-nums;
-}
-
-.wab-track {
-  height: 4px;
-  background: rgba(255, 255, 255, 0.14);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.wab-fill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, #9b7bff, #7cf5ff);
-  transition: width 0.08s linear;
-}
-
-.talisman-wrap {
-  position: absolute;
-  left: 14px;
-  bottom: 108px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  z-index: 14;
-  pointer-events: auto;
-}
-
-.talisman-wrap.hidden {
-  display: none;
-}
-
-.talisman-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-  max-width: 260px;
-}
-
-.talisman-card {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 9px 4px 6px;
-  background: linear-gradient(180deg, rgba(72, 38, 18, 0.94), rgba(36, 18, 12, 0.96));
-  border: 1.5px solid #ffba5a;
-  border-radius: 4px;
-  color: #fff2d1;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 9px rgba(255, 174, 72, 0.3);
-  transition: transform 0.08s, border-color 0.12s;
-  white-space: nowrap;
-}
-
-.talisman-card:hover {
-  transform: translateY(-2px);
-  border-color: #ffe699;
-}
-
-.talisman-card:active {
-  transform: scale(0.93);
-}
-
-.tc-key {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 2px;
-  background: rgba(15, 10, 8, 0.88);
-  border: 1px solid rgba(255, 206, 120, 0.7);
-  color: #ffe299;
-  font-size: 10px;
-  font-weight: 800;
-}
-
-.tc-seal {
-  width: 7px;
-  height: 11px;
-  background: #ffd15c;
-  border: 1px solid #c93b2b;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.tc-count {
-  color: #ffdc7c;
-  font-weight: 800;
-  font-size: 11px;
-}
-
-.hp-panel {
-  width: clamp(166px, 22vw, 232px);
-}
+.hp-panel { width: clamp(166px, 22vw, 232px); }
 
 .hp-bar-frame {
   position: relative;
@@ -503,10 +317,7 @@ html, body {
   background: linear-gradient(90deg, #27997f, #4ce0b3 65%, #8cf5c8);
   transition: width 0.1s ease-out;
 }
-
-.hp-fill.low {
-  background: linear-gradient(90deg, #a62632, #e04a4a);
-}
+.hp-fill.low { background: linear-gradient(90deg, #a62632, #e04a4a); }
 
 .shield-fill {
   position: absolute;
@@ -549,28 +360,144 @@ html, body {
   font-weight: 700;
 }
 
-.stone-chip {
+.stone-chip { display: inline-flex; align-items: center; gap: 4px; color: #ffe39b; font-weight: 600; }
+.stone-gem { width: 7px; height: 7px; background: #6ee8ff; transform: rotate(45deg); box-shadow: 0 0 5px #6ee8ff; display: inline-block; }
+.kill-chip { color: #a9ccc4; }
+
+/* ===== 符箓类快捷栏 ===== */
+.talisman-wrap {
+  position: absolute;
+  left: 14px;
+  bottom: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  z-index: 14;
+  pointer-events: auto;
+}
+.talisman-wrap.hidden { display: none; }
+.talisman-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; max-width: 260px; }
+
+.talisman-card {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  color: #ffe39b;
-  font-weight: 600;
+  gap: 5px;
+  padding: 4px 9px 4px 6px;
+  background: linear-gradient(180deg, rgba(72, 38, 18, 0.94), rgba(36, 18, 12, 0.96));
+  border: 1.5px solid #ffba5a;
+  border-radius: 4px;
+  color: #fff2d1;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 9px rgba(255, 174, 72, 0.3);
+  transition: transform 0.08s, border-color 0.12s;
+  white-space: nowrap;
+}
+.talisman-card:hover { transform: translateY(-2px); border-color: #ffe699; }
+.talisman-card:active { transform: scale(0.93); }
+.tc-key { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 2px; background: rgba(15, 10, 8, 0.88); border: 1px solid rgba(255, 206, 120, 0.7); color: #ffe299; font-size: 10px; font-weight: 800; }
+.tc-seal { width: 7px; height: 11px; background: #ffd15c; border: 1px solid #c93b2b; display: inline-block; flex-shrink: 0; }
+.tc-count { color: #ffdc7c; font-weight: 800; font-size: 11px; }
+
+/* ===== 精简开卦名称栏 + 二级菜单【卦录】按钮（桌面在命盘左侧，手机在屏幕正底部！） ===== */
+.fate-bottom-bar {
+  position: absolute;
+  right: 120px;
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 18;
+  pointer-events: auto;
 }
 
-.stone-gem {
-  width: 7px;
-  height: 7px;
-  background: #6ee8ff;
-  transform: rotate(45deg);
-  box-shadow: 0 0 5px #6ee8ff;
-  display: inline-block;
+.draw-name-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(8, 25, 32, 0.92);
+  border: 1.5px solid #78f5be;
+  border-radius: 5px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), 0 0 14px rgba(114, 246, 196, 0.32);
+  white-space: nowrap;
+  animation: popInChip 0.22s cubic-bezier(0.2, 0.95, 0.3, 1.15);
 }
 
-.kill-chip {
-  color: #a9ccc4;
+.draw-name-pill.hidden { display: none; }
+.draw-name-pill.cat-effect { border-color: #ffd96e; box-shadow: 0 4px 16px rgba(0,0,0,0.65), 0 0 16px rgba(255, 214, 96, 0.38); }
+.draw-name-pill.cat-talisman { border-color: #ff9c54; box-shadow: 0 4px 16px rgba(0,0,0,0.65), 0 0 16px rgba(255, 152, 74, 0.4); }
+.draw-name-pill.cat-weapon { border-color: #cf9eff; box-shadow: 0 4px 16px rgba(0,0,0,0.65), 0 0 18px rgba(196, 146, 255, 0.48); }
+
+@keyframes popInChip {
+  0% { transform: scale(0.84) translateY(6px); opacity: 0.4; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
 }
 
-/* ===== 4 个修仙法术槽（桌面居中，手机横屏自动靠右下角方便拇指操控） ===== */
+.dnp-cat {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 800;
+  background: #144d3e;
+  color: #90ffc8;
+}
+.draw-name-pill.cat-effect .dnp-cat { background: #523e12; color: #ffe485; }
+.draw-name-pill.cat-talisman .dnp-cat { background: #5e2414; color: #ffc082; }
+.draw-name-pill.cat-weapon .dnp-cat { background: #46236b; color: #ebd6ff; }
+
+.dnp-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+
+.dnp-stack {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffe685;
+}
+
+/* 二级菜单小按钮【卦录】 */
+.fate-codex-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  background: rgba(10, 28, 36, 0.88);
+  border: 1.5px solid rgba(128, 228, 200, 0.56);
+  border-radius: 5px;
+  color: #d8fff2;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.52);
+  white-space: nowrap;
+  transition: transform 0.08s, border-color 0.14s, background 0.14s;
+}
+
+.fate-codex-btn:hover { border-color: #92ffd0; background: rgba(18, 48, 58, 0.94); }
+.fate-codex-btn:active { transform: scale(0.94); }
+
+.codex-count {
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #1a5448;
+  border: 1px solid #78f2c2;
+  color: #b4ffe0;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 4 个修仙法术槽 ===== */
 .hud-skills {
   position: absolute;
   left: 50%;
@@ -601,299 +528,56 @@ html, body {
 }
 
 .skill-slot.skill-dodge { border-color: rgba(114, 236, 255, 0.82); }
-.skill-slot.skill-ult {
-  border-color: rgba(250, 206, 102, 0.82);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.72), 0 0 12px rgba(250, 196, 88, 0.28);
-}
-
-.skill-slot:hover:not(.on-cd) {
-  transform: translateY(-2px);
-  border-color: #96ffd2;
-  box-shadow: 0 5px 18px rgba(92, 240, 188, 0.38);
-}
-
+.skill-slot.skill-ult { border-color: rgba(250, 206, 102, 0.82); box-shadow: 0 4px 16px rgba(0,0,0,0.72), 0 0 12px rgba(250,196,88,0.28); }
+.skill-slot:hover:not(.on-cd) { transform: translateY(-2px); border-color: #96ffd2; }
 .skill-slot:active { transform: scale(0.92); }
-.skill-slot.active-glow {
-  border-color: #ffe28a;
-  box-shadow: 0 0 18px rgba(132, 255, 198, 0.78), 0 0 28px rgba(255, 214, 110, 0.5);
-}
-.skill-slot.on-cd {
-  border-color: rgba(94, 130, 132, 0.5);
-  filter: saturate(0.45);
-}
+.skill-slot.active-glow { border-color: #ffe28a; box-shadow: 0 0 18px rgba(132,255,198,0.78), 0 0 28px rgba(255,214,110,0.5); }
+.skill-slot.on-cd { border-color: rgba(94, 130, 132, 0.5); filter: saturate(0.45); }
 
-.skill-icon-canvas {
-  width: 72%;
-  height: 72%;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
+.skill-icon-canvas { width: 72%; height: 72%; image-rendering: pixelated; pointer-events: none; }
+.skill-cd-mask { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(rgba(4, 10, 14, 0.76) var(--cd-deg, 0deg), transparent 0deg); pointer-events: none; }
+.skill-cd-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(14px, 2.2vh, 17px); font-weight: 800; color: #f4fffb; text-shadow: 0 1px 4px #000, 0 0 6px #000; pointer-events: none; }
+.skill-key { position: absolute; top: -4px; left: -3px; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 3px; background: #0a1b22; border: 1px solid rgba(138, 224, 200, 0.72); color: #d9fff3; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.skill-charges { position: absolute; top: -4px; right: -3px; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 10px; background: #143d44; border: 1.5px solid #79f2ff; color: #c2fbff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.dodge-pips { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); display: flex; gap: 3px; pointer-events: none; }
+.dodge-pip { width: 6px; height: 6px; border-radius: 50%; background: rgba(110, 155, 165, 0.35); border: 1px solid rgba(132, 232, 245, 0.48); }
+.dodge-pip.ready { background: #82f8ff; box-shadow: 0 0 6px #82f8ff; }
+.skill-name { position: absolute; bottom: -17px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 600; color: rgba(216, 245, 236, 0.92); text-shadow: 0 1px 2px #000; white-space: nowrap; pointer-events: none; }
 
-.skill-cd-mask {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(rgba(4, 10, 14, 0.76) var(--cd-deg, 0deg), transparent 0deg);
-  pointer-events: none;
-}
-
-.skill-cd-num {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(14px, 2.2vh, 17px);
-  font-weight: 800;
-  color: #f4fffb;
-  text-shadow: 0 1px 4px #000, 0 0 6px #000;
-  pointer-events: none;
-}
-
-.skill-key {
-  position: absolute;
-  top: -4px;
-  left: -3px;
-  min-width: 19px;
-  height: 19px;
-  padding: 0 4px;
-  border-radius: 3px;
-  background: #0a1b22;
-  border: 1px solid rgba(138, 224, 200, 0.72);
-  color: #d9fff3;
-  font-size: 11px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.skill-charges {
-  position: absolute;
-  top: -4px;
-  right: -3px;
-  min-width: 19px;
-  height: 19px;
-  padding: 0 4px;
-  border-radius: 10px;
-  background: #143d44;
-  border: 1.5px solid #79f2ff;
-  color: #c2fbff;
-  font-size: 11px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.dodge-pips {
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 3px;
-  pointer-events: none;
-}
-
-.dodge-pip {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(110, 155, 165, 0.35);
-  border: 1px solid rgba(132, 232, 245, 0.48);
-}
-
-.dodge-pip.ready {
-  background: #82f8ff;
-  box-shadow: 0 0 6px #82f8ff;
-}
-
-.skill-name {
-  position: absolute;
-  bottom: -17px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 11px;
-  font-weight: 600;
-  color: rgba(216, 245, 236, 0.92);
-  text-shadow: 0 1px 2px #000;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-/* ===== 右侧停靠：周天命盘 + 紧贴命盘左侧的已抽效果与开卦结果卡 ===== */
+/* ===== 右侧停靠：周天命盘 + 递进多档亮起 + 5次以上像素烈焰 ===== */
 .hud-wheel-dock {
   position: absolute;
-  right: 16px;
+  right: 18px;
   bottom: 24px;
   display: flex;
-  align-items: flex-end;
-  gap: 12px;
+  align-items: center;
   z-index: 16;
   pointer-events: none;
 }
 
-.wheel-side-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 7px;
-  max-width: clamp(210px, 28vw, 320px);
-}
-
-/* 紧贴命盘边上的已抽效果总览（取代之前不易看清的左上角位置） */
-.fate-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  padding: 6px 9px;
-  background: rgba(7, 21, 27, 0.86);
-  border: 1px solid rgba(124, 224, 198, 0.36);
-  border-right: 3px solid rgba(124, 240, 196, 0.72);
-  border-radius: 5px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-  pointer-events: auto;
-}
-
-.fate-summary.hidden {
-  display: none;
-}
-
-.fate-row {
+.wheel-btn-wrap {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 4px;
+  justify-content: center;
 }
 
-.fate-row.hidden {
-  display: none;
-}
-
-.fate-items {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px;
-}
-
-.buff-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  background: rgba(11, 31, 38, 0.92);
-  border: 1px solid rgba(124, 224, 196, 0.45);
-  border-radius: 3px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #ecfff8;
-  line-height: 1.3;
-  cursor: default;
-}
-
-.buff-pill.cat-buff { border-color: rgba(110, 240, 178, 0.62); }
-.buff-pill.cat-effect { border-color: rgba(255, 212, 102, 0.68); color: #fff6d9; }
-
-.buff-pill .bp-lv {
-  color: #7effbe;
-  font-weight: 800;
-}
-
-.buff-pill.cat-effect .bp-lv { color: #ffdc73; }
-
-.buff-pill .bp-stat {
-  color: rgba(212, 240, 234, 0.85);
-  font-size: 10px;
-}
-
-/* 紧贴命盘边上的大号醒目开卦结果卡 */
-.wheel-popout {
-  min-width: 210px;
-  max-width: 280px;
-  padding: 9px 12px;
-  background: linear-gradient(135deg, rgba(10, 30, 38, 0.96), rgba(6, 18, 24, 0.96));
-  border: 2px solid #7cf5be;
-  border-right: 5px solid #7cf5be;
-  border-radius: 6px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.74), 0 0 22px rgba(114, 248, 196, 0.36);
-  opacity: 0;
-  transform: translateX(10px) scale(0.92);
+/* 叠在命盘背后的动态光晕与像素火焰画布（不挡点击） */
+.wheel-flame-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 158px;
+  height: 158px;
+  transform: translate(-50%, -56%);
   pointer-events: none;
-  transition: opacity 0.18s ease-out, transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-  display: none;
+  image-rendering: pixelated;
+  z-index: 0;
 }
 
-.wheel-popout.show {
-  display: block;
-  opacity: 1;
-  transform: translateX(0) scale(1);
-}
-
-.wheel-popout.cat-effect {
-  border-color: #ffd96e;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.74), 0 0 24px rgba(255, 214, 96, 0.42);
-}
-
-.wheel-popout.cat-talisman {
-  border-color: #ff9c54;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.74), 0 0 24px rgba(255, 152, 74, 0.44);
-}
-
-.wheel-popout.cat-weapon {
-  border-color: #c89bff;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.74), 0 0 26px rgba(196, 146, 255, 0.55);
-}
-
-.wp-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.wp-cat {
-  padding: 2px 7px;
-  border-radius: 3px;
-  font-size: 11px;
-  font-weight: 800;
-  background: #144d3e;
-  color: #8cffc6;
-}
-
-.wheel-popout.cat-effect .wp-cat { background: #523e12; color: #ffe485; }
-.wheel-popout.cat-talisman .wp-cat { background: #5e2414; color: #ffc082; }
-.wheel-popout.cat-weapon .wp-cat { background: #46236b; color: #e9d4ff; }
-
-.wp-stack {
-  font-size: 11px;
-  font-weight: 800;
-  color: #ffe896;
-}
-
-.wp-name {
-  font-size: 15px;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.5px;
-}
-
-.wp-desc {
-  margin-top: 3px;
-  font-size: 12px;
-  color: #caeae1;
-  line-height: 1.35;
-}
-
-/* 大号周天命盘本体 */
 .wheel-btn {
   position: relative;
+  z-index: 2;
   width: clamp(74px, 11.8vh, 88px);
   height: clamp(74px, 11.8vh, 88px);
   padding: 0;
@@ -911,36 +595,56 @@ html, body {
   outline: none;
 }
 
-.wheel-btn:not(.ready):not(.spinning):not(.resonating) {
-  filter: saturate(0.6) brightness(0.86);
+.wheel-btn.ready-lv0:not(.spinning):not(.resonating) {
+  filter: saturate(0.55) brightness(0.84);
 }
 
-.wheel-btn.ready {
-  border-color: #ffe37e;
-  box-shadow: 0 0 18px rgba(124, 255, 198, 0.75), 0 0 32px rgba(255, 214, 96, 0.56);
-  animation: wheelPulse 1.3s ease-in-out infinite;
+/* 1次待抽：明显亮起 */
+.wheel-btn.ready-lv1 {
+  border-color: #96ffcb;
+  box-shadow: 0 0 18px rgba(124, 255, 198, 0.85), 0 0 34px rgba(255, 224, 110, 0.45);
+  animation: wheelPulse1 1.25s ease-in-out infinite;
 }
 
-.wheel-btn.spinning {
-  border-color: #96ffda;
-  box-shadow: 0 0 26px rgba(138, 255, 214, 0.95);
+/* 2~3次待抽：金翠强辉 + 幅度加大 */
+.wheel-btn.ready-lv2 {
+  border-color: #ffe478;
+  box-shadow: 0 0 24px rgba(124, 255, 198, 0.95), 0 0 46px rgba(255, 212, 84, 0.75);
+  animation: wheelPulse2 0.95s ease-in-out infinite;
 }
 
-.wheel-btn.resonating {
-  border-color: #fff0a3;
-  box-shadow: 0 0 28px rgba(255, 224, 108, 0.95), 0 0 46px rgba(124, 255, 198, 0.75);
-  transform: scale(1.07);
+/* 4次待抽：炙热金光爆发 */
+.wheel-btn.ready-lv3 {
+  border-color: #ffbd4a;
+  box-shadow: 0 0 28px rgba(255, 214, 88, 1), 0 0 56px rgba(255, 138, 42, 0.85);
+  animation: wheelPulse3 0.75s ease-in-out infinite;
 }
 
-@keyframes wheelPulse {
-  0%, 100% {
-    box-shadow: 0 0 14px rgba(124, 255, 198, 0.68), 0 0 26px rgba(255, 214, 96, 0.45);
-    transform: scale(1);
-  }
-  50% {
-    box-shadow: 0 0 24px rgba(124, 255, 198, 0.95), 0 0 40px rgba(255, 214, 96, 0.78);
-    transform: scale(1.05);
-  }
+/* >=5次待抽：烈焰熊熊燃烧！ */
+.wheel-btn.ready-fire {
+  border-color: #ff7b29;
+  box-shadow: 0 0 30px rgba(255, 146, 46, 1), 0 0 64px rgba(255, 68, 28, 0.95), inset 0 0 16px rgba(255, 198, 72, 0.6);
+  animation: wheelFirePulse 0.56s ease-in-out infinite;
+}
+
+.wheel-btn.spinning { border-color: #96ffda; box-shadow: 0 0 30px rgba(138, 255, 214, 0.98); }
+.wheel-btn.resonating { border-color: #fff0a3; box-shadow: 0 0 32px rgba(255, 224, 108, 0.98), 0 0 52px rgba(124, 255, 198, 0.8); transform: scale(1.09); }
+
+@keyframes wheelPulse1 {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes wheelPulse2 {
+  0%, 100% { transform: scale(1.01); box-shadow: 0 0 20px rgba(124,255,198,0.88), 0 0 38px rgba(255,212,84,0.68); }
+  50% { transform: scale(1.09); box-shadow: 0 0 30px rgba(124,255,198,1), 0 0 56px rgba(255,212,84,0.92); }
+}
+@keyframes wheelPulse3 {
+  0%, 100% { transform: scale(1.02); box-shadow: 0 0 24px rgba(255,214,88,0.95), 0 0 48px rgba(255,138,42,0.8); }
+  50% { transform: scale(1.11); box-shadow: 0 0 36px rgba(255,228,110,1), 0 0 68px rgba(255,120,38,0.96); }
+}
+@keyframes wheelFirePulse {
+  0%, 100% { transform: scale(1.03) rotate(-1.5deg); box-shadow: 0 0 28px rgba(255,146,46,0.96), 0 0 58px rgba(255,68,28,0.9); }
+  50% { transform: scale(1.13) rotate(1.5deg); box-shadow: 0 0 42px rgba(255,196,72,1), 0 0 78px rgba(255,58,20,1); }
 }
 
 .wheel-btn:active { transform: scale(0.93); }
@@ -955,21 +659,16 @@ html, body {
   pointer-events: none;
 }
 
-#wheel-canvas {
-  width: 90%;
-  height: 90%;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
+#wheel-canvas { width: 90%; height: 90%; image-rendering: pixelated; pointer-events: none; }
 
 .wheel-badge {
   position: absolute;
   top: -5px;
   right: -4px;
-  min-width: 22px;
-  height: 22px;
+  min-width: 23px;
+  height: 23px;
   padding: 0 5px;
-  border-radius: 11px;
+  border-radius: 12px;
   background: #1a2d33;
   border: 1.5px solid #6b9698;
   color: #9bb8ba;
@@ -981,11 +680,21 @@ html, body {
   pointer-events: none;
 }
 
-.wheel-btn.ready .wheel-badge {
-  background: #c26f14;
+.wheel-btn.ready-lv1 .wheel-badge,
+.wheel-btn.ready-lv2 .wheel-badge,
+.wheel-btn.ready-lv3 .wheel-badge {
+  background: #c87414;
   border-color: #fff0a8;
   color: #fffbe8;
-  box-shadow: 0 0 10px rgba(255, 214, 96, 0.8);
+  box-shadow: 0 0 12px rgba(255, 214, 96, 0.9);
+}
+
+.wheel-btn.ready-fire .wheel-badge {
+  background: #d62d1c;
+  border-color: #ffe278;
+  color: #fffbe8;
+  box-shadow: 0 0 16px rgba(255, 114, 38, 1);
+  transform: scale(1.12);
 }
 
 .wheel-key {
@@ -1020,10 +729,9 @@ html, body {
   z-index: 11;
   transition: opacity 0.6s ease;
 }
-
 .hint-tip.fade-out { opacity: 0; }
 
-/* ===== 临时武器化形三选一浮层（抽出时全局时停） ===== */
+/* ===== 二级菜单：【周天卦录】弹窗 ===== */
 .overlay {
   position: absolute;
   inset: 0;
@@ -1035,9 +743,95 @@ html, body {
   z-index: 40;
   padding: 12px;
 }
-
 .overlay.hidden { display: none; }
 
+.codex-box {
+  width: min(540px, 92%);
+  max-height: 86%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(11, 28, 36, 0.97), rgba(6, 16, 22, 0.98));
+  border: 1.5px solid rgba(128, 236, 204, 0.6);
+  border-radius: 8px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.codex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(120, 214, 194, 0.25);
+  background: rgba(14, 38, 46, 0.7);
+}
+
+.codex-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #e6fff6;
+  letter-spacing: 1.5px;
+}
+
+.codex-close-btn {
+  padding: 4px 12px;
+  background: #1b564c;
+  border: 1px solid #7ff2c9;
+  border-radius: 4px;
+  color: #effff9;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.codex-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  touch-action: pan-y;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.codex-empty {
+  text-align: center;
+  padding: 20px 8px;
+  font-size: 13px;
+  color: #93beb5;
+}
+
+.codex-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #d6f5ec;
+}
+
+.codex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+.codex-item {
+  padding: 7px 9px;
+  background: rgba(12, 32, 40, 0.88);
+  border: 1px solid rgba(124, 224, 198, 0.35);
+  border-radius: 5px;
+  text-align: left;
+}
+.codex-item.cat-effect { border-color: rgba(255, 214, 102, 0.5); }
+.codex-item.cat-talisman { border-color: rgba(255, 158, 89, 0.55); }
+
+.ci-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.ci-name { font-size: 12px; font-weight: 800; color: #ffffff; }
+.ci-stack { font-size: 11px; font-weight: 800; color: #ffe384; }
+.ci-desc { margin-top: 3px; font-size: 10px; color: #b6dcd2; line-height: 1.35; }
+
+/* ===== 临时武器化形三选一浮层 ===== */
 .weapon-modal-box {
   width: min(740px, 94%);
   padding: 16px 20px;
@@ -1048,25 +842,9 @@ html, body {
   text-align: center;
 }
 
-.wm-title {
-  font-size: 18px;
-  font-weight: 800;
-  color: #f3e4ff;
-  letter-spacing: 3px;
-  text-shadow: 0 0 12px rgba(196, 146, 255, 0.6);
-}
-
-.wm-sub {
-  margin: 4px 0 14px;
-  font-size: 12px;
-  color: #a9d0cc;
-}
-
-.weapon-choices {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
+.wm-title { font-size: 18px; font-weight: 800; color: #f3e4ff; letter-spacing: 3px; text-shadow: 0 0 12px rgba(196, 146, 255, 0.6); }
+.wm-sub { margin: 4px 0 14px; font-size: 12px; color: #a9d0cc; }
+.weapon-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
 .weapon-card {
   position: relative;
@@ -1080,61 +858,15 @@ html, body {
   color: #ebfff8;
   cursor: pointer;
   text-align: center;
-  transition: transform 0.12s, border-color 0.14s, box-shadow 0.14s;
+  transition: transform 0.12s, border-color 0.14s;
 }
-
-.weapon-card:hover {
-  transform: translateY(-4px);
-  border-color: #ffe384;
-  box-shadow: 0 6px 22px rgba(255, 218, 108, 0.32);
-}
-
+.weapon-card:hover { transform: translateY(-4px); border-color: #ffe384; }
 .weapon-card:active { transform: scale(0.96); }
-
-.wc-hotkey {
-  position: absolute;
-  top: 6px;
-  left: 7px;
-  width: 18px;
-  height: 18px;
-  border-radius: 3px;
-  background: rgba(8, 18, 24, 0.88);
-  border: 1px solid rgba(255, 222, 128, 0.65);
-  color: #ffe89e;
-  font-size: 10px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.wc-badge {
-  padding: 2px 7px;
-  border-radius: 3px;
-  font-size: 10px;
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-
-.wc-icon {
-  width: 48px;
-  height: 48px;
-  image-rendering: pixelated;
-  margin: 2px 0 6px;
-}
-
-.wc-name {
-  font-size: 14px;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 4px;
-}
-
-.wc-desc {
-  font-size: 11px;
-  color: #bee4dc;
-  line-height: 1.4;
-}
+.wc-hotkey { position: absolute; top: 6px; left: 7px; width: 18px; height: 18px; border-radius: 3px; background: rgba(8, 18, 24, 0.88); border: 1px solid rgba(255, 222, 128, 0.65); color: #ffe89e; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.wc-badge { padding: 2px 7px; border-radius: 3px; font-size: 10px; font-weight: 800; margin-bottom: 6px; }
+.wc-icon { width: 48px; height: 48px; image-rendering: pixelated; margin: 2px 0 6px; }
+.wc-name { font-size: 14px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
+.wc-desc { font-size: 11px; color: #bee4dc; line-height: 1.4; }
 
 .overlay-card {
   padding: 20px 30px;
@@ -1144,9 +876,9 @@ html, body {
   text-align: center;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
 }
-
 .overlay-title { font-size: 18px; font-weight: 800; color: #f4d6d6; letter-spacing: 2px; }
 .overlay-stat { margin: 8px 0 16px; font-size: 13px; color: #a9d5cb; }
+.overlay-actions { display: flex; justify-content: center; gap: 10px; }
 
 .primary-btn {
   padding: 8px 22px;
@@ -1159,7 +891,6 @@ html, body {
   letter-spacing: 1.5px;
   cursor: pointer;
 }
-
 .primary-btn:hover { background: linear-gradient(180deg, #319484, #1e625b); }
 
 /* ===== 手机竖屏强制横屏提示 ===== */
@@ -1173,49 +904,22 @@ html, body {
   z-index: 100;
   padding: 24px;
 }
-
 .rotate-guard.hidden { display: none; }
 .rotate-card { text-align: center; max-width: 280px; }
-
-.rotate-phone-icon {
-  width: 44px;
-  height: 70px;
-  margin: 0 auto 18px;
-  border: 2.5px solid #82f0c8;
-  border-radius: 7px;
-  position: relative;
-  animation: tiltPhone 2.2s ease-in-out infinite;
-}
-
-.rotate-phone-icon::after {
-  content: "";
-  position: absolute;
-  bottom: 5px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 10px;
-  height: 2px;
-  background: #82f0c8;
-  border-radius: 2px;
-}
-
-@keyframes tiltPhone {
-  0%, 20% { transform: rotate(0deg); }
-  50%, 80% { transform: rotate(-90deg); }
-  100% { transform: rotate(0deg); }
-}
-
+.rotate-phone-icon { width: 44px; height: 70px; margin: 0 auto 18px; border: 2.5px solid #82f0c8; border-radius: 7px; position: relative; animation: tiltPhone 2.2s ease-in-out infinite; }
+.rotate-phone-icon::after { content: ""; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 10px; height: 2px; background: #82f0c8; border-radius: 2px; }
+@keyframes tiltPhone { 0%, 20% { transform: rotate(0deg); } 50%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
 .rotate-title { font-size: 18px; font-weight: 800; color: #e6fff6; letter-spacing: 1.5px; }
 .rotate-sub { margin: 8px 0 18px; font-size: 12px; color: #93c4ba; }
 
-/* ===== 手机虚拟摇杆（桌面默认隐藏，触屏/小横屏/强转横屏自动显示） ===== */
+/* ===== 手机虚拟摇杆（加大尺寸 + 右移贴合拇指） ===== */
 .joystick-zone {
   display: none;
   position: absolute;
-  left: 12px;
-  bottom: 12px;
-  width: 146px;
-  height: 146px;
+  left: calc(34px + env(safe-area-inset-left, 0px));
+  bottom: 10px;
+  width: 170px;
+  height: 170px;
   align-items: center;
   justify-content: center;
   z-index: 18;
@@ -1225,12 +929,12 @@ html, body {
 
 .joystick-base {
   position: relative;
-  width: 108px;
-  height: 108px;
+  width: 132px;
+  height: 132px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(16, 46, 54, 0.38), rgba(7, 20, 26, 0.68));
-  border: 2px solid rgba(124, 232, 204, 0.48);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(102, 240, 198, 0.14);
+  background: radial-gradient(circle, rgba(16, 46, 54, 0.36), rgba(7, 20, 26, 0.68));
+  border: 2.5px solid rgba(124, 232, 204, 0.52);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.48), inset 0 0 16px rgba(102, 240, 198, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1239,34 +943,32 @@ html, body {
 
 .joystick-zone.active .joystick-base {
   border-color: #84ffce;
-  box-shadow: 0 0 18px rgba(114, 246, 200, 0.42), inset 0 0 16px rgba(114, 246, 200, 0.24);
+  box-shadow: 0 0 20px rgba(114, 246, 200, 0.48), inset 0 0 18px rgba(114, 246, 200, 0.26);
 }
 
 .joystick-ring {
   position: absolute;
-  inset: 14px;
+  inset: 16px;
   border-radius: 50%;
-  border: 1px dashed rgba(132, 234, 206, 0.34);
+  border: 1.5px dashed rgba(132, 234, 206, 0.36);
   pointer-events: none;
 }
 
 .joystick-knob {
-  width: 44px;
-  height: 44px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 32%, #a6ffdc, #36a98e 70%, #174c47);
-  border: 2px solid #dcfff2;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), 0 0 10px rgba(124, 255, 208, 0.52);
+  border: 2.5px solid #dcfff2;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65), 0 0 12px rgba(124, 255, 208, 0.56);
   transform: translate(0px, 0px);
   pointer-events: none;
   will-change: transform;
 }
 
-/* ===== 手机横屏 / 强转横屏专属操控布局：左下虚拟摇杆，左上血盾条，右下4技能，右侧命盘 ===== */
+/* ===== 手机横屏 / 触屏 / 强转横屏专属操控布局 ===== */
 @media (max-height: 480px), (max-width: 960px), (pointer: coarse) {
-  .joystick-zone {
-    display: flex;
-  }
+  .joystick-zone { display: flex; }
 
   .hud-top-left { top: 6px; left: 8px; }
   .hud-top-right { top: 6px; right: 8px; gap: 4px; }
@@ -1277,31 +979,35 @@ html, body {
   .boss-hp-text { font-size: 10px; }
   #minimap-canvas { width: 78px; }
 
-  /* 手机版血条与临时武器条上移到左上角下方，腾出完整左下角给虚拟摇杆！ */
-  .hud-bottom-left {
-    left: 10px;
-    top: 38px;
-    bottom: auto;
-    gap: 4px;
-  }
+  .hud-bottom-left { left: 10px; top: 38px; bottom: auto; gap: 4px; }
   .hp-panel, .weapon-active-bar { width: 176px; }
   .hp-bar-frame { height: 18px; }
   .hp-text { font-size: 10px; }
   .talisman-card { padding: 3px 7px 3px 5px; font-size: 10px; }
-  /* 符箓类在手机版悬浮在底部居中，左右拇指互不误触 */
+
+  /* 手机版：抽中名称 + 卦录小按钮固定在正底部，清晰无废话！ */
+  .fate-bottom-bar {
+    right: auto;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    gap: 6px;
+  }
+  .draw-name-pill { padding: 5px 10px; }
+  .dnp-name { font-size: 13px; }
+  .fate-codex-btn { padding: 5px 9px; font-size: 11px; }
+
+  /* 符箓类排在正底部开卦条正上方 */
   .talisman-wrap {
     left: 50%;
-    bottom: 14px;
+    bottom: 50px;
     transform: translateX(-50%);
     align-items: center;
     z-index: 16;
   }
-  .talisman-bar {
-    justify-content: center;
-    max-width: 260px;
-  }
+  .talisman-bar { justify-content: center; max-width: 260px; }
 
-  /* 手机版 4 个技能放在右下角，右手拇指轻松操控 */
+  /* 手机版 4 个技能固定右下角 */
   .hud-skills {
     left: auto;
     right: 12px;
@@ -1312,24 +1018,13 @@ html, body {
   .skill-slot { width: 48px; height: 48px; }
   .skill-name { font-size: 9px; bottom: -14px; }
 
-  /* 命盘放在右侧（技能区正上方），已抽效果与开卦结果紧贴命盘左侧 */
-  .hud-wheel-dock {
-    right: 14px;
-    bottom: 94px;
-    gap: 8px;
-    align-items: center;
-  }
+  /* 手机版命盘停靠在右侧（技能正上方） */
+  .hud-wheel-dock { right: 16px; bottom: 96px; }
   .wheel-btn { width: 64px; height: 64px; }
-  .wheel-side-stack { max-width: 240px; gap: 4px; }
-  .fate-summary { padding: 4px 7px; }
-  .buff-pill { padding: 1px 5px; font-size: 10px; }
-  .wheel-popout { min-width: 170px; max-width: 220px; padding: 6px 9px; }
-  .wp-name { font-size: 13px; }
-  .wp-desc { font-size: 10px; }
+  .wheel-flame-canvas { width: 132px; height: 132px; }
 
-  .hint-tip { bottom: 6px; font-size: 10px; left: 46%; }
+  .hint-tip { bottom: 54px; font-size: 10px; left: 50%; }
 
-  /* 武器三选一在矮横屏上紧凑排布，绝不溢出滚动 */
   .weapon-modal-box { padding: 10px 14px; width: min(680px, 95%); }
   .wm-title { font-size: 15px; }
   .wm-sub { margin: 2px 0 8px; font-size: 11px; }
@@ -1340,27 +1035,15 @@ html, body {
   .wc-desc { font-size: 10px; line-height: 1.3; }
 }
 
-/* 竖屏手动强转横屏时同样强制启用手机完整摇杆与右侧操控布局 */
 #stage-shell.force-landscape .joystick-zone { display: flex; }
 #stage-shell.force-landscape .hud-bottom-left { left: 10px; top: 38px; bottom: auto; }
-#stage-shell.force-landscape .talisman-wrap {
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  align-items: center;
-  z-index: 16;
-}
-#stage-shell.force-landscape .hud-skills {
-  left: auto;
-  right: 12px;
-  bottom: 20px;
-  transform: none;
-  gap: 8px;
-}
+#stage-shell.force-landscape .fate-bottom-bar { right: auto; left: 50%; bottom: 12px; transform: translateX(-50%); gap: 6px; }
+#stage-shell.force-landscape .talisman-wrap { left: 50%; bottom: 50px; transform: translateX(-50%); align-items: center; z-index: 16; }
+#stage-shell.force-landscape .hud-skills { left: auto; right: 12px; bottom: 20px; transform: none; gap: 8px; }
 #stage-shell.force-landscape .skill-slot { width: 48px; height: 48px; }
-#stage-shell.force-landscape .hud-wheel-dock { right: 14px; bottom: 94px; gap: 8px; align-items: center; }
+#stage-shell.force-landscape .hud-wheel-dock { right: 16px; bottom: 96px; }
 #stage-shell.force-landscape .wheel-btn { width: 64px; height: 64px; }
+#stage-shell.force-landscape .wheel-flame-canvas { width: 132px; height: 132px; }
 
 </style>
 </head>
@@ -1370,7 +1053,7 @@ html, body {
       <!-- 全屏像素战斗画布 -->
       <canvas id="battle-canvas"></canvas>
 
-      <!-- 左上：极简场景标 + 静音/重置（干净无遮挡） -->
+      <!-- 左上：极简场景标 + 静音/重置 -->
       <div class="hud-top-left">
         <div class="stage-pill">
           <span class="stage-dot"></span>
@@ -1388,16 +1071,16 @@ html, body {
         </button>
       </div>
 
-      <!-- 右上：波次信息 + 紧凑小地图（让出右侧与右下给命盘和手机技能区） -->
+      <!-- 右上：波次信息 + 紧凑小地图 -->
       <div class="hud-top-right">
         <div class="wave-card">
           <div class="wave-title"><span id="hud-wave">第 1 波</span> · <span id="hud-timer">00:00</span></div>
-          <div class="wave-sub"><span id="hud-objective">余孽尚存 4</span> · <span id="hud-kill-charge">蓄卦 0/3</span></div>
+          <div class="wave-sub"><span id="hud-objective">余孽尚存 3</span> · <span id="hud-kill-charge">蓄卦 0/3</span></div>
         </div>
         <canvas id="minimap-canvas" width="104" height="64"></canvas>
       </div>
 
-      <!-- 顶部居中：《梦之形》风格大 Boss 血条（仅 Boss 战显示） -->
+      <!-- 顶部居中：《梦之形》风格大 Boss 血条 -->
       <div id="boss-hud" class="boss-hud hidden">
         <div class="boss-title-row">
           <span id="boss-name" class="boss-name">墨渊镇狱魔尊</span>
@@ -1413,9 +1096,8 @@ html, body {
       <!-- 中央短暂波次提示条 -->
       <div id="banner-toast" class="banner-toast" aria-live="polite"></div>
 
-      <!-- 左下：临时武器倒计时条 + 符箓类快捷栏 + 血盾条 -->
+      <!-- 左下（PC）/ 左上血条区（手机）：临时武器条 + 血盾条 -->
       <div class="hud-bottom-left">
-        <!-- 临时法宝变换激活条 -->
         <div id="weapon-active-bar" class="weapon-active-bar hidden">
           <div class="wab-top">
             <span id="wab-tag" class="wab-tag">雷元素</span>
@@ -1442,13 +1124,29 @@ html, body {
         </div>
       </div>
 
-      <!-- 符箓类快捷施放栏（桌面在血条上方，手机在底部居中防摇杆误触） -->
+      <!-- 符箓类快捷施放栏 -->
       <div id="talisman-wrap" class="talisman-wrap hidden">
         <span class="fate-cat-tag cat-talisman">符箓类</span>
         <div id="talisman-bar" class="talisman-bar"></div>
       </div>
 
-      <!-- 底部居中（PC）/ 右下角（手机横屏）：4 个修仙法术槽 -->
+      <!-- 正底部（手机）/ 命盘侧边（桌面）：精简抽中名称显示 + 二级菜单【卦录】按钮 -->
+      <div id="fate-bottom-bar" class="fate-bottom-bar">
+        <div id="draw-name-pill" class="draw-name-pill hidden" aria-live="polite">
+          <span id="dnp-cat" class="dnp-cat">增益</span>
+          <span id="dnp-name" class="dnp-name">灵力微增</span>
+          <span id="dnp-stack" class="dnp-stack">×1</span>
+        </div>
+        <button id="btn-fate-codex" class="fate-codex-btn" title="查看已抽命盘效果" aria-label="查看已抽命盘效果">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor">
+            <path d="M2.5 2h11a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5zm1.5 2.5v1.5h8V4.5H4zm0 3v1.5h8V7.5H4zm0 3v1.5h5.5v-1.5H4z"/>
+          </svg>
+          <span>卦录</span>
+          <span id="codex-count" class="codex-count">0</span>
+        </button>
+      </div>
+
+      <!-- 4 个修仙法术槽（桌面居中，手机右下） -->
       <div class="hud-skills" id="skill-bar">
         <button class="skill-slot" data-skill="0" id="skill-slot-0" aria-label="青竹剑气 Q">
           <canvas class="skill-icon-canvas" width="36" height="36"></canvas>
@@ -1485,42 +1183,21 @@ html, body {
         </button>
       </div>
 
-      <!-- 右侧：大号周天命盘 + 紧贴命盘左侧的已抽效果分类面板与醒目开卦结果卡 -->
+      <!-- 右侧：大号周天命盘（带递进光效与 5 次以上燃起像素烈焰画布） -->
       <div class="hud-wheel-dock" id="wheel-dock">
-        <div class="wheel-side-stack">
-          <!-- 紧贴命盘边上的最新开卦醒目结果卡 -->
-          <div id="wheel-popout" class="wheel-popout" aria-live="polite">
-            <div class="wp-header">
-              <span id="wp-cat" class="wp-cat">增益类</span>
-              <span id="wp-stack" class="wp-stack">叠加 ×1</span>
-            </div>
-            <div id="wp-name" class="wp-name">灵力微增</div>
-            <div id="wp-desc" class="wp-desc">全伤害 +8%</div>
-          </div>
-
-          <!-- 紧贴命盘边上的已抽效果分类总览（增益类 / 效果类，一目了然） -->
-          <div id="fate-summary" class="fate-summary hidden">
-            <div class="fate-row hidden" id="row-buff">
-              <span class="fate-cat-tag cat-buff">增益类</span>
-              <div class="fate-items" id="list-buff"></div>
-            </div>
-            <div class="fate-row hidden" id="row-effect">
-              <span class="fate-cat-tag cat-effect">效果类</span>
-              <div class="fate-items" id="list-effect"></div>
-            </div>
-          </div>
+        <div class="wheel-btn-wrap">
+          <canvas id="wheel-flame-canvas" class="wheel-flame-canvas" width="150" height="150"></canvas>
+          <button id="wheel-btn" class="wheel-btn" aria-label="转动周天命盘 Space">
+            <div class="wheel-timer-ring" id="wheel-timer-ring"></div>
+            <canvas id="wheel-canvas" width="96" height="96"></canvas>
+            <span class="wheel-badge" id="wheel-spins">0</span>
+            <span class="wheel-key">SPACE</span>
+            <span class="skill-name">周天命盘</span>
+          </button>
         </div>
-
-        <button id="wheel-btn" class="wheel-btn" aria-label="转动周天命盘 Space">
-          <div class="wheel-timer-ring" id="wheel-timer-ring"></div>
-          <canvas id="wheel-canvas" width="96" height="96"></canvas>
-          <span class="wheel-badge" id="wheel-spins">0</span>
-          <span class="wheel-key">SPACE</span>
-          <span class="skill-name">周天命盘</span>
-        </button>
       </div>
 
-      <!-- 手机横屏专属左下虚拟摇杆（多点触控独立 pointerId，电脑端自动隐藏） -->
+      <!-- 手机横屏专属左下大号虚拟摇杆（右移更贴合拇指） -->
       <div id="joystick-zone" class="joystick-zone" aria-label="移动摇杆">
         <div id="joystick-base" class="joystick-base">
           <div class="joystick-ring"></div>
@@ -1531,6 +1208,17 @@ html, body {
       <!-- 底部轻提示 -->
       <div id="hint-tip" class="hint-tip">电脑点击移动 / 手机左下摇杆 · E 闪避(前后0.3秒完美闪避时停) · 空格转命盘</div>
 
+      <!-- 二级菜单：【周天卦录】查看已抽到的全部增益/效果/符箓（打开时自动暂停） -->
+      <div id="fate-codex-modal" class="overlay hidden">
+        <div class="codex-box">
+          <div class="codex-header">
+            <span class="codex-title">周天卦录 · 已获造化</span>
+            <button id="btn-close-codex" class="codex-close-btn" aria-label="关闭卦录">返回战斗</button>
+          </div>
+          <div id="codex-body" class="codex-body"></div>
+        </div>
+      </div>
+
       <!-- 临时武器化形三选一浮层（抽出时全局时停） -->
       <div id="weapon-modal" class="overlay weapon-overlay hidden">
         <div class="weapon-modal-box">
@@ -1540,7 +1228,7 @@ html, body {
         </div>
       </div>
 
-      <!-- 阵亡 / 斩杀魔尊通关极简浮层 -->
+      <!-- 阵亡 / 结算极简浮层 -->
       <div id="gameover-overlay" class="overlay hidden">
         <div class="overlay-card">
           <div id="gameover-title" class="overlay-title">道心受挫 · 身陨古刹</div>
@@ -3057,11 +2745,16 @@ html, body {
       this.miniCtx = this.miniCanvas.getContext('2d');
       this.wheelCanvas = document.getElementById('wheel-canvas');
       this.wheelCtx = this.wheelCanvas.getContext('2d');
+      this.wheelFlameCanvas = document.getElementById('wheel-flame-canvas');
+      this.wheelFlameCtx = this.wheelFlameCanvas.getContext('2d');
 
       this.rotateGuard = document.getElementById('rotate-guard');
       this.gameoverOverlay = document.getElementById('gameover-overlay');
       this.weaponModal = document.getElementById('weapon-modal');
       this.weaponChoicesEl = document.getElementById('weapon-choices');
+      this.codexModal = document.getElementById('fate-codex-modal');
+      this.codexBodyEl = document.getElementById('codex-body');
+      this.codexCountEl = document.getElementById('codex-count');
       this.bannerEl = document.getElementById('banner-toast');
       this.hintEl = document.getElementById('hint-tip');
 
@@ -3089,11 +2782,6 @@ html, body {
       this.wabTimeEl = document.getElementById('wab-time');
       this.wabFillEl = document.getElementById('wab-fill');
 
-      this.fateSummaryEl = document.getElementById('fate-summary');
-      this.rowBuffEl = document.getElementById('row-buff');
-      this.listBuffEl = document.getElementById('list-buff');
-      this.rowEffectEl = document.getElementById('row-effect');
-      this.listEffectEl = document.getElementById('list-effect');
       this.talismanWrapEl = document.getElementById('talisman-wrap');
       this.talismanBarEl = document.getElementById('talisman-bar');
 
@@ -3101,13 +2789,12 @@ html, body {
       this.wheelTimerRingEl = document.getElementById('wheel-timer-ring');
       this.wheelSpinsEl = document.getElementById('wheel-spins');
 
-      this.wheelPopoutEl = document.getElementById('wheel-popout');
-      this.wpCatEl = document.getElementById('wp-cat');
-      this.wpStackEl = document.getElementById('wp-stack');
-      this.wpNameEl = document.getElementById('wp-name');
-      this.wpDescEl = document.getElementById('wp-desc');
+      this.drawNamePillEl = document.getElementById('draw-name-pill');
+      this.dnpCatEl = document.getElementById('dnp-cat');
+      this.dnpNameEl = document.getElementById('dnp-name');
+      this.dnpStackEl = document.getElementById('dnp-stack');
 
-      // 手机虚拟摇杆元素与独立多点触控状态
+      // 手机虚拟摇杆元素与独立多点触控状态（加大尺寸）
       this.joystickZoneEl = document.getElementById('joystick-zone');
       this.joystickBaseEl = document.getElementById('joystick-base');
       this.joystickKnobEl = document.getElementById('joystick-knob');
@@ -3116,12 +2803,26 @@ html, body {
         pointerId: null,
         originX: 0,
         originY: 0,
-        dx: 0, // 归一化 -1..1
+        dx: 0,
         dy: 0,
         lastDirX: 1,
         lastDirY: 0,
-        maxRadius: 38
+        maxRadius: 46
       };
+
+      // 命盘火焰粒子池（>=5次未抽时熊熊燃烧）
+      this.wheelFlames = [];
+      for (let i = 0; i < 34; i++) {
+        this.wheelFlames.push({
+          angle: Math.random() * Math.PI * 2,
+          r: 24 + Math.random() * 14,
+          yOff: Math.random() * 26,
+          vy: 28 + Math.random() * 38,
+          size: 3 + Math.floor(Math.random() * 4),
+          life: Math.random(),
+          speed: 0.9 + Math.random() * 1.1
+        });
+      }
 
       this.skillEls = SKILL_DEFS.map((_, i) => ({
         slot: document.getElementById('skill-slot-' + i),
@@ -3164,6 +2865,7 @@ html, body {
       this.stones = 0;
       this.gameOver = false;
       this.weaponPickPause = false;
+      this.codexOpen = false;
       this.pendingWeaponChoices = [];
       this.hitstop = 0;
       this.timeStopVisual = 0;
@@ -3254,11 +2956,12 @@ html, body {
 
       this.gameoverOverlay.classList.add('hidden');
       this.weaponModal.classList.add('hidden');
+      this.codexModal.classList.add('hidden');
       this.weaponActiveBarEl.classList.add('hidden');
       if (this.bossHudEl) this.bossHudEl.classList.add('hidden');
-      this.wheelPopoutEl.classList.remove('show');
+      this.drawNamePillEl.classList.add('hidden');
       this.resetJoystick();
-      this.renderFateSummary();
+      this.syncCodexCount();
       this.renderTalismanBar();
       this.rebuildDodgePips();
       this.spawnWave(1);
@@ -3294,7 +2997,7 @@ html, body {
     }
 
     triggerWheelSpin() {
-      if (this.gameOver || this.weaponPickPause || this.wheel.spinning || this.wheel.spins <= 0) return;
+      if (this.gameOver || this.weaponPickPause || this.codexOpen || this.wheel.spinning || this.wheel.spins <= 0) return;
       this.wheel.spins -= 1;
       this.wheel.spinning = true;
       this.wheel.spinTimer = 0.46;
@@ -3363,8 +3066,9 @@ html, body {
         this.talismanCounts[picked.id] += 1;
         const cnt = this.talismanCounts[picked.id];
         this.renderTalismanBar();
-        this.showWheelPopout('talisman', '符箓类', `持有 ×${cnt}`, picked.name, picked.desc(cnt));
-        this.addPopup(this.player.x, this.player.y - 36, `符箓：${picked.short} ×${cnt}`, '#ffb975', true);
+        this.syncCodexCount();
+        this.showDrawName('talisman', '符箓', picked.name, `×${cnt}`);
+        this.addPopup(this.player.x, this.player.y - 36, `${picked.short} ×${cnt}`, '#ffb975', true);
       } else {
         const nextLv = this.getStack(picked.id) + 1;
         this.buffStacks[picked.id] = nextLv;
@@ -3378,8 +3082,9 @@ html, body {
           this.rebuildDodgePips();
         }
 
-        this.renderFateSummary();
-        this.showWheelPopout(picked.cat, picked.catLabel, `叠加 ×${nextLv}`, picked.name, picked.desc(nextLv));
+        this.syncCodexCount();
+        const shortCat = picked.cat === 'effect' ? '效果' : '增益';
+        this.showDrawName(picked.cat, shortCat, picked.name, `×${nextLv}`);
         this.addPopup(this.player.x, this.player.y - 36, `${picked.name} ×${nextLv}`, catColor, true);
       }
     }
@@ -3440,7 +3145,7 @@ html, body {
       this.addShake(4.2);
       this.spawnBurst(this.player.x, this.player.y - 14, wp.color, 26, 120);
       this.addPopup(this.player.x, this.player.y - 40, `化形：${wp.name}！`, wp.color, true);
-      this.showWheelPopout('weapon', `法宝化形 · ${wp.tag}`, `${wp.duration}秒`, wp.name, wp.desc);
+      this.showDrawName('weapon', wp.tag, wp.name, `${wp.duration}s`);
       this.syncWeaponActiveBar();
     }
 
@@ -3461,42 +3166,99 @@ html, body {
       this.wabFillEl.style.background = tw.def.color;
     }
 
-    showWheelPopout(cat, catLabel, stackLabel, name, desc) {
-      this.wheelPopoutEl.className = `wheel-popout show cat-${cat}`;
-      this.wpCatEl.textContent = catLabel;
-      this.wpStackEl.textContent = stackLabel;
-      this.wpNameEl.textContent = name;
-      this.wpDescEl.textContent = desc;
-      this.popoutTimer = 4.2;
+    // 极简抽中名称显示（正底部/命盘旁只展示简短类别+名称+层数，不堆砌文字）
+    showDrawName(cat, catLabel, name, stackLabel) {
+      this.drawNamePillEl.classList.remove('hidden');
+      this.drawNamePillEl.className = `draw-name-pill cat-${cat}`;
+      // 重触发入场轻弹动画
+      void this.drawNamePillEl.offsetWidth;
+      this.dnpCatEl.textContent = catLabel;
+      this.dnpNameEl.textContent = name;
+      this.dnpStackEl.textContent = stackLabel || '';
+      this.popoutTimer = 4.5;
     }
 
-    renderFateSummary() {
-      this.listBuffEl.innerHTML = '';
-      this.listEffectEl.innerHTML = '';
-      let buffCount = 0;
-      let effectCount = 0;
+    syncCodexCount() {
+      let total = 0;
+      Object.keys(this.buffStacks).forEach(k => { total += this.buffStacks[k] || 0; });
+      Object.keys(this.talismanCounts).forEach(k => { total += this.talismanCounts[k] || 0; });
+      if (this.codexCountEl) this.codexCountEl.textContent = String(total);
+    }
+
+    openCodexModal() {
+      if (this.gameOver || this.weaponPickPause) return;
+      this.codexOpen = true;
+      this.pointerDown = false;
+      this.resetJoystick();
+      this.renderCodexBody();
+      this.codexModal.classList.remove('hidden');
+    }
+
+    closeCodexModal() {
+      this.codexOpen = false;
+      this.codexModal.classList.add('hidden');
+    }
+
+    renderCodexBody() {
+      const sections = [
+        { cat: 'buff', label: '增益类', items: [] },
+        { cat: 'effect', label: '效果类', items: [] },
+        { cat: 'talisman', label: '符箓类（持有中）', items: [] }
+      ];
 
       Object.keys(this.buffStacks).forEach(id => {
         const lv = this.buffStacks[id];
         if (!lv) return;
         const def = WHEEL_POOL.find(x => x.id === id);
         if (!def) return;
-        const el = document.createElement('div');
-        el.className = `buff-pill cat-${def.cat}`;
-        el.title = `${def.catLabel} · ${def.name}（叠加 ×${lv}）：${def.desc(lv)}`;
-        el.innerHTML = `<span>${def.short}</span><span class="bp-lv">×${lv}</span><span class="bp-stat">${def.statText(lv)}</span>`;
-        if (def.cat === 'buff') {
-          this.listBuffEl.appendChild(el);
-          buffCount++;
-        } else if (def.cat === 'effect') {
-          this.listEffectEl.appendChild(el);
-          effectCount++;
-        }
+        const sec = sections.find(s => s.cat === def.cat);
+        if (sec) sec.items.push({ name: def.name, stack: `叠加 ×${lv}`, desc: def.desc(lv), cat: def.cat });
       });
 
-      this.rowBuffEl.classList.toggle('hidden', buffCount === 0);
-      this.rowEffectEl.classList.toggle('hidden', effectCount === 0);
-      this.fateSummaryEl.classList.toggle('hidden', buffCount === 0 && effectCount === 0);
+      this.talismanOrder.forEach(id => {
+        const cnt = this.talismanCounts[id];
+        if (!cnt) return;
+        const def = WHEEL_POOL.find(x => x.id === id);
+        if (!def) return;
+        sections[2].items.push({ name: def.name, stack: `持有 ×${cnt}`, desc: def.desc(cnt), cat: 'talisman' });
+      });
+
+      this.codexBodyEl.innerHTML = '';
+      let hasAny = false;
+
+      if (this.tempWeapon.def && this.tempWeapon.timer > 0) {
+        hasAny = true;
+        const tw = this.tempWeapon.def;
+        const secEl = document.createElement('div');
+        secEl.innerHTML = `
+          <div class="codex-section-title"><span class="fate-cat-tag" style="background:${tw.tagBg};color:${tw.tagColor};border:1px solid ${tw.color}">当前化形武器</span></div>
+          <div class="codex-grid">
+            <div class="codex-item" style="border-color:${tw.color}">
+              <div class="ci-top"><span class="ci-name">${tw.name}</span><span class="ci-stack">剩余 ${this.tempWeapon.timer.toFixed(1)}s</span></div>
+              <div class="ci-desc">${tw.desc}</div>
+            </div>
+          </div>`;
+        this.codexBodyEl.appendChild(secEl);
+      }
+
+      sections.forEach(sec => {
+        if (sec.items.length === 0) return;
+        hasAny = true;
+        const secEl = document.createElement('div');
+        const cardsHtml = sec.items.map(it => `
+          <div class="codex-item cat-${it.cat}">
+            <div class="ci-top"><span class="ci-name">${it.name}</span><span class="ci-stack">${it.stack}</span></div>
+            <div class="ci-desc">${it.desc}</div>
+          </div>`).join('');
+        secEl.innerHTML = `
+          <div class="codex-section-title"><span class="fate-cat-tag cat-${sec.cat}">${sec.label}</span></div>
+          <div class="codex-grid">${cardsHtml}</div>`;
+        this.codexBodyEl.appendChild(secEl);
+      });
+
+      if (!hasAny) {
+        this.codexBodyEl.innerHTML = '<div class="codex-empty">尚未抽取周天命盘造化，点击右侧命盘或按空格起卦。</div>';
+      }
     }
 
     renderTalismanBar() {
@@ -3523,13 +3285,14 @@ html, body {
     }
 
     useTalismanByIndex(idx) {
-      if (this.gameOver || this.weaponPickPause || idx < 0 || idx >= this.talismanOrder.length) return;
+      if (this.gameOver || this.weaponPickPause || this.codexOpen || idx < 0 || idx >= this.talismanOrder.length) return;
       const id = this.talismanOrder[idx];
       if (!id || !this.talismanCounts[id]) return;
 
       global.SFX.init();
       this.talismanCounts[id] -= 1;
       this.renderTalismanBar();
+      this.syncCodexCount();
       global.SFX.talismanUse();
 
       const p = this.player;
@@ -3692,6 +3455,12 @@ html, body {
       }
     }
 
+    // 手机版摇杆显示时关闭画布点击移动，防误触
+    isMobileJoystickActive() {
+      if (!this.joystickZoneEl) return false;
+      return global.getComputedStyle(this.joystickZoneEl).display !== 'none';
+    }
+
     resetJoystick() {
       this.joy.active = false;
       this.joy.pointerId = null;
@@ -3749,8 +3518,7 @@ html, body {
         // 阻止 iOS Safari / 微信内置浏览器快速连续点击触发页面放大
         if (now - lastTouchEndAt <= 340) {
           const target = e.target;
-          // 保留顶部普通菜单按钮的 click，其余游戏区/技能/摇杆一律拦截防放大
-          if (!target || !target.closest('#btn-mute, #btn-restart, #btn-retry, #btn-force-landscape')) {
+          if (!target || !target.closest('#btn-mute, #btn-restart, #btn-retry, #btn-force-landscape, #btn-fate-codex, #btn-close-codex')) {
             e.preventDefault();
           }
         }
@@ -3794,14 +3562,19 @@ html, body {
       this.canvas.addEventListener('contextmenu', e => e.preventDefault());
 
       this.canvas.addEventListener('pointerdown', e => {
-        if (this.gameOver || this.weaponPickPause) return;
+        if (this.gameOver || this.weaponPickPause || this.codexOpen) return;
         global.SFX.init();
         this.dismissHint();
-        this.pointerDown = true;
-        try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
         const w = this.clientToWorld(e.clientX, e.clientY);
         this.pointerWorld = w;
         this.hasMousePos = true;
+        // 手机版已有虚拟摇杆：取消点击地面移动，避免操作技能时误触乱跑（仅保留点中敌人锁定目标）
+        if (this.isMobileJoystickActive()) {
+          this.tryLockEnemyTap(w.x, w.y);
+          return;
+        }
+        this.pointerDown = true;
+        try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
         this.handleGroundOrEnemyTap(w.x, w.y, true);
       });
 
@@ -3809,7 +3582,7 @@ html, body {
         const w = this.clientToWorld(e.clientX, e.clientY);
         this.pointerWorld = w;
         this.hasMousePos = true;
-        if (this.pointerDown && !this.gameOver && !this.weaponPickPause) {
+        if (this.pointerDown && !this.gameOver && !this.weaponPickPause && !this.codexOpen && !this.isMobileJoystickActive()) {
           this.handleGroundOrEnemyTap(w.x, w.y, false);
         }
       });
@@ -3821,7 +3594,7 @@ html, body {
       this.skillEls.forEach((el, idx) => {
         el.slot.addEventListener('pointerdown', e => {
           e.stopPropagation(); e.preventDefault();
-          if (this.gameOver || this.weaponPickPause) return;
+          if (this.gameOver || this.weaponPickPause || this.codexOpen) return;
           global.SFX.init(); this.dismissHint();
           this.castSkill(idx, false);
         });
@@ -3829,12 +3602,32 @@ html, body {
 
       this.wheelBtnEl.addEventListener('pointerdown', e => {
         e.stopPropagation(); e.preventDefault();
-        if (this.gameOver || this.weaponPickPause) return;
+        if (this.gameOver || this.weaponPickPause || this.codexOpen) return;
         global.SFX.init(); this.dismissHint();
         this.triggerWheelSpin();
       });
 
+      // 二级菜单【卦录】开关
+      const codexBtn = document.getElementById('btn-fate-codex');
+      codexBtn.addEventListener('pointerdown', e => {
+        e.stopPropagation(); e.preventDefault();
+        global.SFX.init();
+        if (this.codexOpen) this.closeCodexModal();
+        else this.openCodexModal();
+      });
+      document.getElementById('btn-close-codex').addEventListener('pointerdown', e => {
+        e.stopPropagation(); e.preventDefault();
+        this.closeCodexModal();
+      });
+      this.codexModal.addEventListener('pointerdown', e => {
+        if (e.target === this.codexModal) this.closeCodexModal();
+      });
+
       window.addEventListener('keydown', e => {
+        if (this.codexOpen) {
+          if (e.code === 'Escape' || e.code === 'Tab') { e.preventDefault(); this.closeCodexModal(); }
+          return;
+        }
         if (this.weaponPickPause) {
           if (e.key === '1') this.selectTempWeapon(0);
           else if (e.key === '2') this.selectTempWeapon(1);
@@ -3843,6 +3636,11 @@ html, body {
         }
         if (this.gameOver) {
           if (e.code === 'Enter') this.resetRun();
+          return;
+        }
+        if (e.code === 'Tab') {
+          e.preventDefault();
+          this.openCodexModal();
           return;
         }
         const k = e.key.toLowerCase();
@@ -3925,6 +3723,21 @@ html, body {
         x: this.cam.x - this.viewW / 2 + u * this.viewW,
         y: this.cam.y - this.viewH / 2 + v * this.viewH
       };
+    }
+
+    tryLockEnemyTap(wx, wy) {
+      let hitEnemy = null;
+      let bestD = 28;
+      for (let i = 0; i < this.enemies.length; i++) {
+        const e = this.enemies[i];
+        if (!e.alive) continue;
+        const d = dist(wx, wy, e.x, e.y - 10);
+        if (d < bestD) { bestD = d; hitEnemy = e; }
+      }
+      if (hitEnemy) {
+        this.player.lockedTarget = hitEnemy;
+        this.moveMarkers.push({ x: hitEnemy.x, y: hitEnemy.y, r: 5, maxR: 20, life: 0.3, maxLife: 0.3, color: '#ff6e78' });
+      }
     }
 
     handleGroundOrEnemyTap(wx, wy, isFreshTap) {
@@ -4499,9 +4312,10 @@ html, body {
     }
 
     update(dt) {
-      // 抽出临时武器选择期间：完整全局时停！
-      if (this.weaponPickPause) {
+      // 抽出临时武器选择或查看二级卦录期间：完整时停暂停！
+      if (this.weaponPickPause || this.codexOpen) {
         this.renderWheelCanvas();
+        this.renderWheelFlameCanvas(dt);
         return;
       }
 
@@ -4512,7 +4326,7 @@ html, body {
       }
       if (this.popoutTimer > 0) {
         this.popoutTimer -= dt;
-        if (this.popoutTimer <= 0) this.wheelPopoutEl.classList.remove('show');
+        if (this.popoutTimer <= 0) this.drawNamePillEl.classList.add('hidden');
       }
 
       if (this.hitstop > 0) {
@@ -5258,12 +5072,93 @@ html, body {
 
       const w = this.wheel;
       this.wheelSpinsEl.textContent = String(w.spins);
-      this.wheelBtnEl.classList.toggle('ready', w.spins > 0 && !w.spinning && w.resonanceTimer <= 0);
+      // 递进亮起等级：0暗 -> 1亮 -> 2~3强辉 -> 4炙金 -> >=5 烈焰燃烧！
+      const lvClass = w.spins >= 5 ? 'ready-fire'
+        : (w.spins >= 4 ? 'ready-lv3' : (w.spins >= 2 ? 'ready-lv2' : (w.spins >= 1 ? 'ready-lv1' : 'ready-lv0')));
+      this.wheelBtnEl.classList.remove('ready-lv0', 'ready-lv1', 'ready-lv2', 'ready-lv3', 'ready-fire');
+      this.wheelBtnEl.classList.add(lvClass);
       this.wheelBtnEl.classList.toggle('spinning', w.spinning);
       this.wheelBtnEl.classList.toggle('resonating', w.resonanceTimer > 0);
       const timeDeg = (w.timeAccum / TIME_PER_SPIN) * 360;
       this.wheelTimerRingEl.style.setProperty('--time-deg', timeDeg.toFixed(0) + 'deg');
       this.renderWheelCanvas();
+      this.renderWheelFlameCanvas(0.016);
+    }
+
+    // 命盘背后递进灵辉与 5 次以上未抽燃起的像素烈焰！
+    renderWheelFlameCanvas(dt) {
+      const ctx = this.wheelFlameCtx;
+      if (!ctx) return;
+      const cw = 150, ch = 150;
+      const cx = 75, cy = 84;
+      const spins = this.wheel.spins;
+      ctx.clearRect(0, 0, cw, ch);
+      if (spins <= 0 && !this.wheel.spinning && this.wheel.resonanceTimer <= 0) return;
+
+      const t = this.time;
+      // 1~4 次：随次数递增的扩散金翠光环与旋转灵星
+      const intensity = Math.min(5, Math.max(spins, this.wheel.resonanceTimer > 0 ? 3 : 1));
+      const baseR = 44 + intensity * 4 + Math.sin(t * (3.5 + intensity)) * 3;
+      const glow = ctx.createRadialGradient(cx, cy, 24, cx, cy, baseR + 18);
+      if (spins >= 5) {
+        glow.addColorStop(0, 'rgba(255, 198, 66, 0.72)');
+        glow.addColorStop(0.55, 'rgba(255, 86, 26, 0.48)');
+        glow.addColorStop(1, 'rgba(255, 36, 12, 0)');
+      } else if (spins >= 3) {
+        glow.addColorStop(0, 'rgba(255, 224, 108, 0.65)');
+        glow.addColorStop(0.55, 'rgba(114, 255, 198, 0.34)');
+        glow.addColorStop(1, 'rgba(114, 255, 198, 0)');
+      } else {
+        glow.addColorStop(0, 'rgba(124, 255, 204, 0.52)');
+        glow.addColorStop(0.6, 'rgba(255, 226, 128, 0.2)');
+        glow.addColorStop(1, 'rgba(124, 255, 204, 0)');
+      }
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // 旋转扩散灵点（随次数增多而变密、变亮）
+      const sparkCount = Math.min(18, 4 + spins * 3);
+      for (let i = 0; i < sparkCount; i++) {
+        const a = t * (1.8 + intensity * 0.45) + (i / sparkCount) * Math.PI * 2;
+        const rr = 41 + intensity * 2.4 + Math.sin(t * 5 + i * 1.7) * 3;
+        const sx = Math.round(cx + Math.cos(a) * rr);
+        const sy = Math.round(cy + Math.sin(a) * rr);
+        ctx.fillStyle = spins >= 5 ? (i % 2 === 0 ? '#ffd859' : '#ff6a26') : (i % 2 === 0 ? '#96ffd2' : '#ffe682');
+        const sz = spins >= 3 ? 4 : 3;
+        ctx.fillRect(sx - 1, sy - 1, sz, sz);
+      }
+
+      // >=5 次未抽：熊熊升腾的像素火焰舌与飞溅火星！
+      if (spins >= 5) {
+        const fireScale = Math.min(1.35, 1 + (spins - 5) * 0.12);
+        for (let i = 0; i < this.wheelFlames.length; i++) {
+          const f = this.wheelFlames[i];
+          f.life -= dt * f.speed * 1.35;
+          f.yOff += f.vy * dt * fireScale;
+          if (f.life <= 0) {
+            f.life = 0.7 + Math.random() * 0.45;
+            // 火焰从命盘圆周与底部边缘向上窜起
+            f.angle = -Math.PI * 0.1 + Math.random() * (Math.PI * 1.2);
+            f.r = 32 + Math.random() * 14;
+            f.yOff = 0;
+            f.vy = 36 + Math.random() * 44;
+            f.size = 4 + Math.floor(Math.random() * 5);
+          }
+          const fx = Math.round(cx + Math.cos(f.angle) * f.r + Math.sin(t * 14 + i) * 3);
+          const fy = Math.round(cy - Math.abs(Math.sin(f.angle)) * 18 - f.yOff);
+          const lifePct = clamp(f.life, 0, 1);
+          const sz = Math.max(2, Math.round(f.size * lifePct * fireScale));
+
+          if (lifePct > 0.72) ctx.fillStyle = '#fff3b0';
+          else if (lifePct > 0.45) ctx.fillStyle = '#ffae2b';
+          else if (lifePct > 0.22) ctx.fillStyle = '#ff541f';
+          else ctx.fillStyle = '#b81d1d';
+
+          ctx.globalAlpha = clamp(lifePct * 1.25, 0, 0.95);
+          ctx.fillRect(fx - Math.floor(sz / 2), fy - Math.floor(sz / 2), sz, sz);
+        }
+        ctx.globalAlpha = 1;
+      }
     }
 
     renderWheelCanvas() {
