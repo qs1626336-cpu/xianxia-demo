@@ -2,12 +2,19 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>古刹试剑 · 像素修仙动作 Demo</title>
   <style>
 *, *::before, *::after {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+button {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 html, body {
@@ -175,6 +182,99 @@ html, body {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
+/* ===== 顶部居中：《梦之形》风格大 Boss 血条 ===== */
+.boss-hud {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 46vw);
+  z-index: 15;
+  pointer-events: none;
+  text-align: center;
+}
+
+.boss-hud.hidden {
+  display: none;
+}
+
+.boss-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 4px #000;
+  flex-wrap: wrap;
+}
+
+.boss-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffe6ea;
+  letter-spacing: 1.4px;
+}
+
+.boss-sub {
+  font-size: 10px;
+  color: #e4a3b4;
+}
+
+.boss-phase-badge {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(128, 22, 54, 0.9);
+  border: 1px solid #ff7096;
+  color: #ffd6e2;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.boss-phase-badge.hidden {
+  display: none;
+}
+
+.boss-bar-frame {
+  position: relative;
+  height: 16px;
+  background: rgba(12, 8, 16, 0.88);
+  border: 1.5px solid rgba(255, 114, 138, 0.72);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.7), 0 0 14px rgba(212, 42, 86, 0.35);
+  overflow: hidden;
+}
+
+.boss-hp-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(90deg, #7a142d, #d92848 55%, #ff6374);
+  transition: width 0.1s ease-out;
+}
+
+.boss-hp-fill.phase2 {
+  background: linear-gradient(90deg, #5d126b, #c42362 55%, #ff5c8a);
+  box-shadow: 0 0 12px rgba(255, 80, 146, 0.75);
+}
+
+.boss-hp-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff6f8;
+  text-shadow: 0 1px 3px #000;
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
 /* ===== 中央轻提示横幅 ===== */
 .banner-toast {
   position: absolute;
@@ -304,10 +404,14 @@ html, body {
 }
 
 .talisman-wrap {
+  position: absolute;
+  left: 14px;
+  bottom: 108px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
+  z-index: 14;
   pointer-events: auto;
 }
 
@@ -1104,17 +1208,98 @@ html, body {
 .rotate-title { font-size: 18px; font-weight: 800; color: #e6fff6; letter-spacing: 1.5px; }
 .rotate-sub { margin: 8px 0 18px; font-size: 12px; color: #93c4ba; }
 
-/* ===== 手机横屏 / 强转横屏专属操控布局：技能固定在右下角，命盘与已抽效果停靠在右侧上方 ===== */
-@media (max-height: 480px), (max-width: 960px) {
+/* ===== 手机虚拟摇杆（桌面默认隐藏，触屏/小横屏/强转横屏自动显示） ===== */
+.joystick-zone {
+  display: none;
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 146px;
+  height: 146px;
+  align-items: center;
+  justify-content: center;
+  z-index: 18;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.joystick-base {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 46, 54, 0.38), rgba(7, 20, 26, 0.68));
+  border: 2px solid rgba(124, 232, 204, 0.48);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(102, 240, 198, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.joystick-zone.active .joystick-base {
+  border-color: #84ffce;
+  box-shadow: 0 0 18px rgba(114, 246, 200, 0.42), inset 0 0 16px rgba(114, 246, 200, 0.24);
+}
+
+.joystick-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(132, 234, 206, 0.34);
+  pointer-events: none;
+}
+
+.joystick-knob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #a6ffdc, #36a98e 70%, #174c47);
+  border: 2px solid #dcfff2;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), 0 0 10px rgba(124, 255, 208, 0.52);
+  transform: translate(0px, 0px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ===== 手机横屏 / 强转横屏专属操控布局：左下虚拟摇杆，左上血盾条，右下4技能，右侧命盘 ===== */
+@media (max-height: 480px), (max-width: 960px), (pointer: coarse) {
+  .joystick-zone {
+    display: flex;
+  }
+
   .hud-top-left { top: 6px; left: 8px; }
   .hud-top-right { top: 6px; right: 8px; gap: 4px; }
+  .boss-hud { top: 6px; width: min(330px, 42vw); }
+  .boss-name { font-size: 12px; }
+  .boss-sub { display: none; }
+  .boss-bar-frame { height: 14px; }
+  .boss-hp-text { font-size: 10px; }
   #minimap-canvas { width: 78px; }
 
-  .hud-bottom-left { left: 10px; bottom: 10px; gap: 4px; }
+  /* 手机版血条与临时武器条上移到左上角下方，腾出完整左下角给虚拟摇杆！ */
+  .hud-bottom-left {
+    left: 10px;
+    top: 38px;
+    bottom: auto;
+    gap: 4px;
+  }
   .hp-panel, .weapon-active-bar { width: 176px; }
   .hp-bar-frame { height: 18px; }
   .hp-text { font-size: 10px; }
   .talisman-card { padding: 3px 7px 3px 5px; font-size: 10px; }
+  /* 符箓类在手机版悬浮在底部居中，左右拇指互不误触 */
+  .talisman-wrap {
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    align-items: center;
+    z-index: 16;
+  }
+  .talisman-bar {
+    justify-content: center;
+    max-width: 260px;
+  }
 
   /* 手机版 4 个技能放在右下角，右手拇指轻松操控 */
   .hud-skills {
@@ -1142,7 +1327,7 @@ html, body {
   .wp-name { font-size: 13px; }
   .wp-desc { font-size: 10px; }
 
-  .hint-tip { bottom: 10px; font-size: 10px; left: 42%; }
+  .hint-tip { bottom: 6px; font-size: 10px; left: 46%; }
 
   /* 武器三选一在矮横屏上紧凑排布，绝不溢出滚动 */
   .weapon-modal-box { padding: 10px 14px; width: min(680px, 95%); }
@@ -1155,7 +1340,17 @@ html, body {
   .wc-desc { font-size: 10px; line-height: 1.3; }
 }
 
-/* 竖屏手动强转横屏时同样强制启用手机右侧/右下操控布局 */
+/* 竖屏手动强转横屏时同样强制启用手机完整摇杆与右侧操控布局 */
+#stage-shell.force-landscape .joystick-zone { display: flex; }
+#stage-shell.force-landscape .hud-bottom-left { left: 10px; top: 38px; bottom: auto; }
+#stage-shell.force-landscape .talisman-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  align-items: center;
+  z-index: 16;
+}
 #stage-shell.force-landscape .hud-skills {
   left: auto;
   right: 12px;
@@ -1202,6 +1397,19 @@ html, body {
         <canvas id="minimap-canvas" width="104" height="64"></canvas>
       </div>
 
+      <!-- 顶部居中：《梦之形》风格大 Boss 血条（仅 Boss 战显示） -->
+      <div id="boss-hud" class="boss-hud hidden">
+        <div class="boss-title-row">
+          <span id="boss-name" class="boss-name">墨渊镇狱魔尊</span>
+          <span id="boss-sub" class="boss-sub">〈 古刹残魂 · 镇狱煞主 〉</span>
+          <span id="boss-phase-badge" class="boss-phase-badge hidden">二阶 · 煞气沸腾</span>
+        </div>
+        <div class="boss-bar-frame">
+          <div id="boss-hp-fill" class="boss-hp-fill"></div>
+          <span id="boss-hp-text" class="boss-hp-text">2200 / 2200</span>
+        </div>
+      </div>
+
       <!-- 中央短暂波次提示条 -->
       <div id="banner-toast" class="banner-toast" aria-live="polite"></div>
 
@@ -1215,12 +1423,6 @@ html, body {
             <span id="wab-time" class="wab-time">22.0s</span>
           </div>
           <div class="wab-track"><div id="wab-fill" class="wab-fill"></div></div>
-        </div>
-
-        <!-- 符箓类快捷施放栏 -->
-        <div id="talisman-wrap" class="talisman-wrap hidden">
-          <span class="fate-cat-tag cat-talisman">符箓类</span>
-          <div id="talisman-bar" class="talisman-bar"></div>
         </div>
 
         <div class="hp-panel">
@@ -1238,6 +1440,12 @@ html, body {
             <span class="kill-chip" id="hud-kills">斩妖 0</span>
           </div>
         </div>
+      </div>
+
+      <!-- 符箓类快捷施放栏（桌面在血条上方，手机在底部居中防摇杆误触） -->
+      <div id="talisman-wrap" class="talisman-wrap hidden">
+        <span class="fate-cat-tag cat-talisman">符箓类</span>
+        <div id="talisman-bar" class="talisman-bar"></div>
       </div>
 
       <!-- 底部居中（PC）/ 右下角（手机横屏）：4 个修仙法术槽 -->
@@ -1312,8 +1520,16 @@ html, body {
         </button>
       </div>
 
+      <!-- 手机横屏专属左下虚拟摇杆（多点触控独立 pointerId，电脑端自动隐藏） -->
+      <div id="joystick-zone" class="joystick-zone" aria-label="移动摇杆">
+        <div id="joystick-base" class="joystick-base">
+          <div class="joystick-ring"></div>
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+      </div>
+
       <!-- 底部轻提示 -->
-      <div id="hint-tip" class="hint-tip">点击地面移动 · E 闪避(前后0.3秒完美闪避时停) · 空格转命盘(可出临时化形武器)</div>
+      <div id="hint-tip" class="hint-tip">电脑点击移动 / 手机左下摇杆 · E 闪避(前后0.3秒完美闪避时停) · 空格转命盘</div>
 
       <!-- 临时武器化形三选一浮层（抽出时全局时停） -->
       <div id="weapon-modal" class="overlay weapon-overlay hidden">
@@ -1324,12 +1540,14 @@ html, body {
         </div>
       </div>
 
-      <!-- 阵亡极简重开浮层 -->
+      <!-- 阵亡 / 斩杀魔尊通关极简浮层 -->
       <div id="gameover-overlay" class="overlay hidden">
         <div class="overlay-card">
-          <div class="overlay-title">道心受挫 · 身陨古刹</div>
+          <div id="gameover-title" class="overlay-title">道心受挫 · 身陨古刹</div>
           <div class="overlay-stat" id="gameover-stat">坚守 00:00 · 斩妖 0</div>
-          <button id="btn-retry" class="primary-btn">重整旗鼓</button>
+          <div class="overlay-actions">
+            <button id="btn-retry" class="primary-btn">重整旗鼓</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1741,6 +1959,58 @@ html, body {
       osc.start(t);
       osc.stop(t + 0.32);
     }
+
+    // Boss 降临/二阶低沉魔啸钟鸣
+    bossRoar() {
+      if (!this.canPlay('broar', 300)) return;
+      const t = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(140, t);
+      osc.frequency.exponentialRampToValueAtTime(52, t + 0.55);
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(620, t);
+      g.gain.setValueAtTime(0.16, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.58);
+      osc.connect(lp);
+      lp.connect(g);
+      g.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.6);
+    }
+
+    // Boss 大范围光束/陨星轰鸣
+    bossBlast() {
+      if (!this.canPlay('bblast', 120)) return;
+      const t = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer(0.45);
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(2200, t);
+      lp.frequency.exponentialRampToValueAtTime(180, t + 0.42);
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.18, t);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+      src.connect(lp);
+      lp.connect(ng);
+      ng.connect(this.ctx.destination);
+      src.start(t);
+
+      const osc = this.ctx.createOscillator();
+      const og = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(155, t);
+      osc.frequency.exponentialRampToValueAtTime(34, t + 0.4);
+      og.gain.setValueAtTime(0.18, t);
+      og.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+      osc.connect(og);
+      og.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.44);
+    }
   }
 
   global.SFX = new SoundEngine();
@@ -1748,7 +2018,7 @@ html, body {
 
 </script>
   <script>
-// 自动生成的概括化像素精灵数据（徒手掐诀主角 + 1:1像素网格）
+// 自动生成的概括化像素精灵数据（含魔尊 Boss 1:1像素网格）
 (function (global) {
   'use strict';
   var raw = {
@@ -1756,7 +2026,8 @@ html, body {
     shadow_blade: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAiCAYAAAAkjjtxAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMcSURBVFhHzZc9juMwDIVTpzfg0n0aV1OnDJA+tXMLH8PH8DFyDB8jN9DyUXwypfHsZBF7HQKELeqHH58lTeawlnWXS4BfLm2oqipY+DOt6y5h6LvQw+UdbcKrt21oPqUIwiZg9Rla3YoAvE3bxwBDWO8A5hOQnfjuCgOWipbAhIWqVXXcfytE2OjfIKUPqtZ1rX487gxMZQnGQ9ZKu5bD1fZ9OBhsdMBH3wW+aRb2IsAEWJ8CXYJqG8XImFaeu6sOgPoAyFpA4jPBogDCGjBjx+PyQcQ9Dj9udVAVmEqamsm9uoX7cW1b9EvMll/fIticPDlhXcy/Z0Vyvj1RQFU120Antby6/p1tusUSvMSwlebtFMdEpaPilmody5UqE+Zgvj/GyrmMmcsYKA1wS/e+ZYkNhKBUiXGMiUrGOXkx8SDiaUtntsoWwUlOQFSJEKVbUbj+eFenL6DteZwtv76lhJYUsRzSinBOWLi/YTD3p6tuNSOw/2OQIDw43EFyHJ6IlWtsYqqsgCFR08z7i4rhyYJm4DjHhqql22DNg1UaDwch+F9GqSbbBJ/hZ+hKim1Op9Dhd8gWBjVTcpdYVRK1EnTpUkACFi+3wGYKXwQKzgRI7EFKZVM8xdxVJwW/fdCu59uPC3TDoJ8OIBbSbYB2gjNgthXOto/uV+c63nksJs615X+3YZyywV/XW+iHMfSPR+jHMevj4oQjmCY3oATmlNe49amzbX1Y++Vfa+M0heExhbMofbpeQz8J6CMHheGgMVkCAZS5B0l96Z1u4y3OAizF73a+3cP4nFTNAeDyfr4tbxHs3RlgBqVnysl7jFvb3I+XzaW/gV+CPstnHxQyOqDH5zMgbkO+mQInpWJyxPnOxOrpkMWbIgFbDGv5WwNXHfqtmdsogA+BA+QDoKLs9X7/e4VmhKMzhuR+y+CZfQkHy3mlbfIfx6zycmJAAwzAHoDjvVvX9sbP6z/pkvGvIS0WG7fILsDW/Gdr5Qu9UvBqhi3xbsL/prIeLE32XkLM5WG10PpGZanOO8AA5VoW+myLBzB+KQst2OHwBwgshBSJtH9PAAAAAElFTkSuQmCC',
     stone_sentinel: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAsCAYAAAAJpsrIAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAVjSURBVFhHvVg7cuswDEztXjMu3btR5TqlZl6f2ulzAB/Dx8gxcjM/7GKXhBT5k+TlYWZHIonPAgQpJ0+/IS9vb5eXV+CV4BzHb3z/72ISVZZkfpXgbre/7PaB3e5ugFsk/hnB/eFwOZ5Ol1MAz+l4vEzTdDk8//l2gB+T20eFTuczyRxBSBiDGHB4fr7sD8Dh4UBrW/9lMZlx6qRQrXEcAxPHruLxNF6O5yB7uL/VP5YpCCHw+8dHI8ZqBSk8tyQ4ilggiAHTcYxeHO4S/Hb1QKxWZY3YdrsluawuSCXGKUkPcVhQ5WHolfxRjyEwHK4Ty6AkBmxRtdA9RcWgFwnlXNr2/py+TwhXAhxxi0QMW2lyJmZCJpckArLFk2OD4yAe77h6FO4xQX+czqcW3FtZm5/bKFJ4pl7YoTIgj2RCH6eZ1aLPBIhhHT5wohX2tvTG1TaEc2Yfjs7v7y3orL8KMZIIsHoxdiKs0jkqGKfWfQd76L7qMyYK64IS96qEc7/LyXQUsUAl5eZPZDVpiyqTIAAySzzQb/jMmIjJMHDJMIP5JJZq8f4CGYyzotbNJ3zmu4mn328SgyF7AkdfJABUyKSwPaf3rmfi1Zf7lH5NDM/QPcYuiMK6VGOfKhhzrFPFKmrbmq4JqSIAiblaS0Sc9J3AARGFdYEjEIJxEujEADc2nPFd84kk1uxDZ0YOZArRSuzPy8v97TShBjiXM8An1O8mMifZE/OWV5g030Ovfg2uymYzhGHuPR2E87olS2Ker+vQty2JxZM2gitFxPghYrv9jr3EQGHkzGoPJel8nyN1SMogORFrehh3cpvh/oeeJ5ONDgfKzkF8vNNhPLXex9ZZIPTw+amHywkA6TuIB0SjCwyxyK2TcQ+cBsxchBgE69QxMlAlt5UtpBHjqey7AT3Pf9pWk8ngcN6D1VKbBLeoOOY8icK2z+GXrUwpQ/iyHdB2piQpVfTVoO3Lbxyc0hDBA1JrstlsUk/O7LjZFHuZNMHhom0AheD1I0KfiPEDS+jEUaFnjSyl2gRBq05CxASMl40N396dvBfnsebE+GsiJkkqDWisDJbE4KSRl84sGc0tA/FXrAnxCZiUIf0hfpP7mMN5u5vUoMCSGKsRuiTTCOW7/WDOVZMZ+4vEFCM/ZZ2QkcrOgspQ7PeUg1FRYkLZJ5lITyaJub9qQJnz8Dhe3pdYX9FN5rl1VESlSCwU41mPr/uQDRsOeuW6nQnlHBJLHblgYk4miaX+jBSEgULJWXRi8y1spKRbSeB9tn0Irj7KW74HdCEMx/KTSqgGJuDMR7yxj0ypFAI9V8qkaGcisqnVyop0fVfeiSMR6OSdl/5ml6sdZdnBuhOUStOp1cKcn1KjNN0gxT9Mij4LATskEU/G8YUcOnKR0jKLBWeIzLXM/1vg4mVWDBpPZxmQWhNcoNCBH+qKBMb2n8/00whWXziRUAKwQHJhWJUwxp9yJpwZI/vPl64F9qgAkw6QZIAxOJe95V8ZIIaEZO7eyXKTeQSmozCSSl4PcBpP6+Cp5asC8qxMscccttdjVnRtG9tiZMKArkjM+VPSfjhiXpUg4p1OrshS376ROMY+BKvEsB0wrhk1hyWwx9Sls4SWV2XuU30WYxKCL65pfc2XK5JGXbluV3NUEXNaXhX7dLI+1fZtH8DN1qCByq2pJuhFVCBPUjq71fwQtEJNIpH+c07vMS+Tr0tzpn6wYy1fFejw+zsjoooF7iV3V7ANrNgigJavChKp7QE89IfHPcHfAbN7aBbk/hawNcImk8qmv9lPj0qSCIBQAIG+Un4k4OvBCT6S0K8LryMkpG10olq+Ik9PfwHiuEkMZ5SzmwAAAABJRU5ErkJggg==',
     torch_wraith: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAkCAYAAAB15jFqAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL2SURBVFhH5ZXNsaswDEZZZ88My+yzYXVroAxuF5SRMigjZaQMOvDTkfU9HBL+MvNW75vRGIzRkWRhqv9Tv3WdsLhd1e1Sp6FpU9806Xa57K7f1dS1m07uBhvbNjFmcLZ4fE6/tzpNQ+sWU2/COTCZsu3c2nS1CmCxfFsA09i5xdSbcNxbhkPfpYHR7oFirV1jrInl+yK79BxSegxp6j9nitPxPqTn457GcUi9bQNgZRrLjglIevTG7NNkULIl83j8V5SvZS9tXWcjQZC5oIfLKk0GGi3y571LXMf0i4BS2r6z8lJiv87QbK8V+okOr6O76Xh/IKWxt2QNbFlPw2eo7xl7iRlM2WovGUsAQK6ZI6A3KAKIw7h9kwOqJrp2Bn2yU3vMHsXlR8mh9rEEMadPaJ6zikTGqwJ6XTmRsoPsjHFp+oQExOLVarPJrlb/tciAZlPjzBnr01FAS+imbtdrdGf/9kKGCPwKF6gMQE21K2BA/cO3br5FqYGodDjU3smU2VzmfO1O90SmwNx5wHXG4kQGiFGg8n4ZTLjeFt9fbRtPeXgJoKByWsJk3DcxzvM7nVtKHVw6KaGl4xzUDGXuboFrnTs8IrJlLDMqobpX05TPCQKoAmHOne5pCdXLl4ojrYTODaV1/vvz7NUHebvc8ZYoLx907ZDctczrHAWirF6gAGlEGz2AmG89gPyTd8CaFB0v+YSJa2WQ928uoz8zoLq/sXOauQw+2FBEx1hGV36vajIFwSfGvzZDX49DBRVu1iWoxBFJVhhAgb28Vk7fy8g0//by+4dPJrRcjHN1q6DKwucB81OPf+3hBtqSGgjIsmycWkAd5kA9P9A8a6K0OFGmJRArq1DO5+By1rJweUw4wCmmJhKkfKY5mbYi3JwT2ZYQjGvmllCy1rO8/mSGEi/LFH05x71KrENDz+iH06VFdLOy5ThUtoIv7wXlkKCLv9pTCWeMHJGCKyOu5yqQLaAv93NLgBnLEmoOfZ3dUf1zwPeqqj/mCRwjJNwXQgAAAABJRU5ErkJggg==',
-    shrine_statue: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAABMCAYAAAD0rE4iAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAkkSURBVGhDxZq9dVtJDEadOtVRplQBk+1ARWhTp8vQ0UYqQkWoCBfhIraI7YCLiw/fA54okpb45J1z4DecwQAXmJ83pPxli/L9r2+Hf3/+DPkxhM8h//w8/B39pfr/lYQMGJ7V9Gb5Vb1PKd+/yXl9fFf5rdBMLbD18UMlMx126uPnlI9m81TZ2t5SyMaljP5xf394eX46vLw8H56e9oe7u7uz+tj7lCVxyeh+/5iAKfv94fHxcZFSebNcu6SOyq+sr8fHhwDbJexzZBf4h4eHkN3FsZuu30vRA4YA7OzuI7vAKojflN1z0w/E/f1dggqwl8JcBkCzfh/jWUOPyiZr99wUkTVnVNn1U20PmVWWgrLLs4YelU1OhnNTlNlKINYqWR2ZLWDB7pTdm9Onwybr9hKs16UzqqxayC6gl2E3WbenjNzHmaqsBeyY/rl23wQ+cfZusmZPwzqrnUWmfp1dBWPZ7Xb/DyylYR/ibN0ffvx4OfyItxdvMM5aZ3lXWQW2hh6VTdbs+dNAO5yMemPxun2Op14MWgoG5VlDj8o2G+zCOevsGlb1p6Vtga3s1tCjstnR9f3bn28a8ppcrdPKcq5hPqMTcg5WPjZYs5RTUU9Ypn0KbUDzvJTZTZaAC0vhrcg9xZryvhpmZiuABfbEmj1l+6ryNqynen3GKgBl3AFZauhSNs3qLK8NC1LrExDgLAqiIQ1dQ7N8GqjLYaxfAzDFnmbBjlOg+l4vg2nnUwsvAGdwgryGey3WYbmUqc8tj/tdZE3fCDJ7NdXUZ0YtO2SA6hi7zdOhTG5f7u9vYneTlQCLi4sOfm0kAHQK9Ct2gc5ggBWw2hUwcnd3sz00kMg+n/E6LVjAgOAuu74TGFoZ1RNA1QkYWG5k5WKbglEg+SbgC7bO0PmKjXuBLzGVYUELGB2eblO7YAmiXF1fcsoKFCczezzJnOsWZbbXsD77RRHtC7AyXq6uL8psOwIGCDlTVmebIVtHG5JggTO4x2wGm9+zyjBiwAbR1CLOuID6dTunn7rHOigyf+pS/q5ixzMbdowTskIdMIv1qBOobfD0UWcb2HVbufx4saOZJT3XsIIjkL7LNhC7XyfBGrYCCv1Nzl0MIQblgFcb0ylY90sMKOAcV8dUj2lhrM/icvmxkhDhEKN+C5EBw6SjdGipIKrPIl3NiAENLbuV9YfzPzOdLRgzjOGcWbJGH+3UHYzgeuPQ77Fus6itoKutXL+/fP16kwa9vsiAnXjzeKpnEMyGITOoAHK2E4zAaCt9t9/cXPHq5b09M4Nhb4hu7yVCe0r1SXSU0ebNZdhp4yHG3Zz5xeZisTFD+muLM2HHymovFQCtNwNI/ZidqS9pm+X6/QUDCRriJ8adSYNSt2PG4Hz9WU+y6TGZ7cxoz8jVsPoZUzC+G9ihBSd25rphlqwBVllFPFuIgtHYcv3+Isd2KlCcTMis59FjWE+xJCEKZLeLS3fo0+7bG8I5rLFXwLI7ucIpwwUbmTKoM0VdsNLVZor2RXr6sfHyoowCCriuiXEaXHM/YHd2phoYp5mxgqUOJBnOIOjLNoFkRqPPN7eXZ13SsZWB1LirTgNlrWCY1rriqb2fBm/QCoZxIUB5dnR/WG/AHFdSrt9fcGajXmMTFElnoef2JbiCY9lwuXGg6Phei47lKliMAdc/X65PgdtRT0lIOeVJG+AKlhNBgah9vawsHl8Iv1YcrTOhLKhuw+k4JKc/+oBAx055eroZR//trU6DBC6bqZ9j1n4K5XyZQHZk5wgAc835M3rOtjOI4Nw7P6+KIaxb3oaMdzal6wQx9gIwRxUGOFr8auUzgzFi42kwP0ucDQuf9XrVMgBWosASPO0M2NClXYHJx9mLDYNQVOQC9nuevxX03wxkMH9HqFMiHdVXcPU3WAZZgSbYkvWeGcQBPT/HrIVtgi2046Jvof128fS1ofocxvyDRx5pAWK91A3J7M7MFSDHmt5gnRDE9vP3Cezmi+IMbJ6P5RwnE8Kgmnr15RrMMfoskT6wBkzIWkpI68q+x+S4aMMmywIptC78pwaiT8E5RnPQhJA4W+iwbud6lqiOrWX3h47tt64g2177QG+O4Q+EheoLSyiV886CoBKsBtrwsZ4ceWY6o23Tx9ViY9Q9nrYJailUvVaXqVsUykF9buct6biyobrWIxmz7gLGGNZh6Nkez+4X5AS1Ds8ExZGdZUYYEJ1TcjCO0nk5AKo2ogCB1cZR0OhKH7vS0zj/xuugX/uzGNQ+l7OVDhqo5+dQSMgU3Zj6nQ6oTg1nJoGrP4Mq8ASMNur89VH6GvsUxxR1AyVcBtC+FfQ4cw1pQynpvDJWGXoqxzauLPY9wFmyvcV56Nq+xzoIbegQ/JWvCSu7Y81O49QTIgZiSFNcmcun+qfMo+ek5O7XeATQXOMjITkjtBNEsCgJqhfqOA2qw/AaFJsvjxj19XEj+NdQBucpsOqrcbbPxsysJZzqApUOoIY9uifQKEMh6QSgykAZoc0vhzQa7YY0BHXWJpC26QBVR0c25r5oP3wuyJJC7DIjMZiA7VDwNux+t6/rzr7G++ls26bFm0q6gvVfeZBCVOG/MOWg6kzoGmjDBnImDWcns69BJeh4k1kv7dZm6hMAyGZYJPoSlCPBzjA8lTQdrjewZQEJMYTF/dh+Pb5B21dC5udxQS/bSB5d0wiizjIwBrquAHAmPeo4EVhIQXb/seMGOyM5Fn0x5SajQqRypnpHX8bfMvaGLHALzAx2yon2BXAtDmyB9TMzzJso3/PKkvvfC39WCgDxDOFn8VXiAND7wj8AOZsCjicvAV6J9TcC+tdrsjZJGrUzB+cABSKgggk7GbTXbOkcjy1JXfZSbTIbWr9JKoDK7oTsugxrbH/XWvdpzWU92mh3HyD5LDDpUxeDRH0J6pKNKOdrlXuAMidZZ3bW5WSddQQ7jF3AQs+glhmIs53JqoTRd/Jbrv5vIQPasOrHWdyXowTL9shsvpn0g0i2BbDsYUuB2a5ABJTQK0i1/9IPdZxpNiJHEmdNMAJwIG4DUmM1Xn1TR1mcuobjSQDLdfC9Rdlu51MMyLOn34BrQS+BFsCWqwBPFQx21iVy6MycF0/7x+C+fPkPh4szbekfxO4AAAAASUVORK5CYII='
+    shrine_statue: 'data:image/png;base64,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',
+    boss_demon: 'data:image/png;base64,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'
   };
   var sprites = {};
   Object.keys(raw).forEach(function (k) { var img = new Image(); img.src = raw[k]; sprites[k] = img; });
@@ -2483,6 +2754,10 @@ html, body {
     stone_sentinel: {
       name: '古刹石傀', sprite: 'stone_sentinel', hp: 245, speed: 38, radius: 16, spriteH: 44,
       attackRange: 54, slamRadius: 64, windup: 0.88, attackCd: 2.55, damage: 42, stones: 9
+    },
+    boss_demon: {
+      name: '墨渊镇狱魔尊', sprite: 'boss_demon', isBoss: true, hp: 2200, speed: 46, radius: 22, spriteH: 60,
+      attackRange: 300, windup: 1.05, attackCd: 2.4, damage: 52, stones: 50
     }
   };
 
@@ -2799,7 +3074,14 @@ html, body {
       this.hpText = document.getElementById('hp-text');
       this.hudStones = document.getElementById('hud-stones');
       this.hudKills = document.getElementById('hud-kills');
+      this.gameoverTitle = document.getElementById('gameover-title');
       this.gameoverStat = document.getElementById('gameover-stat');
+
+      this.bossHudEl = document.getElementById('boss-hud');
+      this.bossNameEl = document.getElementById('boss-name');
+      this.bossHpFillEl = document.getElementById('boss-hp-fill');
+      this.bossHpTextEl = document.getElementById('boss-hp-text');
+      this.bossPhaseBadgeEl = document.getElementById('boss-phase-badge');
 
       this.weaponActiveBarEl = document.getElementById('weapon-active-bar');
       this.wabTagEl = document.getElementById('wab-tag');
@@ -2824,6 +3106,22 @@ html, body {
       this.wpStackEl = document.getElementById('wp-stack');
       this.wpNameEl = document.getElementById('wp-name');
       this.wpDescEl = document.getElementById('wp-desc');
+
+      // 手机虚拟摇杆元素与独立多点触控状态
+      this.joystickZoneEl = document.getElementById('joystick-zone');
+      this.joystickBaseEl = document.getElementById('joystick-base');
+      this.joystickKnobEl = document.getElementById('joystick-knob');
+      this.joy = {
+        active: false,
+        pointerId: null,
+        originX: 0,
+        originY: 0,
+        dx: 0, // 归一化 -1..1
+        dy: 0,
+        lastDirX: 1,
+        lastDirY: 0,
+        maxRadius: 38
+      };
 
       this.skillEls = SKILL_DEFS.map((_, i) => ({
         slot: document.getElementById('skill-slot-' + i),
@@ -2957,12 +3255,14 @@ html, body {
       this.gameoverOverlay.classList.add('hidden');
       this.weaponModal.classList.add('hidden');
       this.weaponActiveBarEl.classList.add('hidden');
+      if (this.bossHudEl) this.bossHudEl.classList.add('hidden');
       this.wheelPopoutEl.classList.remove('show');
+      this.resetJoystick();
       this.renderFateSummary();
       this.renderTalismanBar();
       this.rebuildDodgePips();
       this.spawnWave(1);
-      this.showBanner('第 1 波 · 古刹试剑');
+      this.showBanner('第 1 波 · 探路清杂');
     }
 
     getStack(id) { return this.buffStacks[id] || 0; }
@@ -3088,6 +3388,7 @@ html, body {
     openWeaponSelection() {
       this.weaponPickPause = true;
       this.pointerDown = false;
+      this.resetJoystick();
       global.SFX.weaponReveal();
 
       const pool = TEMP_WEAPONS.slice();
@@ -3313,6 +3614,33 @@ html, body {
       }
     }
 
+    spawnSingleEnemy(typeKey, x, y, hpScale) {
+      const cfg = ENEMY_TYPES[typeKey];
+      const pos = clampToWalkable(x, y, cfg.radius);
+      const maxHp = Math.round(cfg.hp * (hpScale || 1));
+      const enemy = {
+        id: Math.random().toString(36).slice(2),
+        type: typeKey, cfg,
+        isBoss: !!cfg.isBoss,
+        phase2: false,
+        bossSkillIdx: 0,
+        bossActiveSkill: null,
+        bossZones: null,
+        x: pos.x, y: pos.y, vx: 0, vy: 0,
+        hp: maxHp, maxHp,
+        facing: pos.x > this.player.x ? -1 : 1,
+        state: 'chase', stateTimer: 0,
+        attackCd: cfg.isBoss ? 1.5 : (0.7 + Math.random() * 0.9),
+        telegraphAngle: 0,
+        stunTimer: 0, slowTimer: 0, burnTimer: 0, burnTick: 0,
+        hitFlash: 0, bobPhase: Math.random() * Math.PI * 2,
+        alive: true
+      };
+      this.enemies.push(enemy);
+      this.spawnBurst(pos.x, pos.y, cfg.isBoss ? '#d27bff' : '#7af5d0', cfg.isBoss ? 24 : 8, cfg.isBoss ? 115 : 44);
+      return enemy;
+    }
+
     spawnWave(waveNum) {
       this.wave = waveNum;
       const spawnPoints = [
@@ -3320,39 +3648,34 @@ html, body {
         { x: 300, y: 432 }, { x: 740, y: 432 }, { x: 520, y: 174 }, { x: 520, y: 512 }
       ];
 
-      let list;
-      if (waveNum === 1) list = ['shadow_blade', 'torch_wraith', 'shadow_blade', 'stone_sentinel'];
-      else if (waveNum === 2) list = ['shadow_blade', 'torch_wraith', 'torch_wraith', 'stone_sentinel', 'shadow_blade'];
-      else {
-        const count = Math.min(9, 4 + waveNum);
-        list = [];
-        const pool = ['shadow_blade', 'torch_wraith', 'stone_sentinel'];
-        for (let i = 0; i < count; i++) list.push(pool[(i + waveNum) % pool.length]);
+      // 第 2 波（以及后续每逢偶数波）即为 Boss 关：小怪极少，突出强力大范围技能 Boss！
+      if (waveNum % 2 === 0) {
+        const cycle = Math.floor(waveNum / 2);
+        const bossScale = 1 + (cycle - 1) * 0.45;
+        this.spawnSingleEnemy('boss_demon', 520, 215, bossScale);
+        // 仅配 1 只护卫小怪，避免杂兵淹没焦点
+        this.spawnSingleEnemy('shadow_blade', 310, 326, 1 + (cycle - 1) * 0.25);
+        global.SFX.bossRoar();
+        this.addShake(6.5);
+        this.screenFlash = 0.28;
+        this.screenFlashColor = '#e3a6ff';
+        this.grantSpin('魔尊降临');
+        this.showBanner(`BOSS 降临 · 墨渊镇狱魔尊`);
+        return;
       }
 
-      const hpScale = 1 + (waveNum - 1) * 0.2;
+      // 普通清杂波次：小怪精简（仅 3~4 只）快速过渡到 Boss 战
+      const list = waveNum === 1
+        ? ['shadow_blade', 'torch_wraith', 'stone_sentinel']
+        : ['shadow_blade', 'torch_wraith', 'stone_sentinel', 'shadow_blade'];
+
+      const hpScale = 1 + Math.floor(waveNum / 2) * 0.25;
       const sortedPts = spawnPoints.slice()
         .sort((a, b) => dist(b.x, b.y, this.player.x, this.player.y) - dist(a.x, a.y, this.player.x, this.player.y));
 
       list.forEach((typeKey, idx) => {
-        const cfg = ENEMY_TYPES[typeKey];
         const base = sortedPts[idx % sortedPts.length];
-        const pos = clampToWalkable(base.x + (Math.random() - 0.5) * 32, base.y + (Math.random() - 0.5) * 26, cfg.radius);
-        const maxHp = Math.round(cfg.hp * hpScale);
-        this.enemies.push({
-          id: Math.random().toString(36).slice(2),
-          type: typeKey, cfg,
-          x: pos.x, y: pos.y, vx: 0, vy: 0,
-          hp: maxHp, maxHp,
-          facing: pos.x > this.player.x ? -1 : 1,
-          state: 'chase', stateTimer: 0,
-          attackCd: 0.7 + Math.random() * 0.9,
-          telegraphAngle: 0,
-          stunTimer: 0, slowTimer: 0, burnTimer: 0, burnTick: 0,
-          hitFlash: 0, bobPhase: Math.random() * Math.PI * 2,
-          alive: true
-        });
-        this.spawnBurst(pos.x, pos.y, '#7af5d0', 8, 44);
+        this.spawnSingleEnemy(typeKey, base.x + (Math.random() - 0.5) * 32, base.y + (Math.random() - 0.5) * 26, hpScale);
       });
     }
 
@@ -3369,9 +3692,104 @@ html, body {
       }
     }
 
+    resetJoystick() {
+      this.joy.active = false;
+      this.joy.pointerId = null;
+      this.joy.dx = 0;
+      this.joy.dy = 0;
+      if (this.joystickZoneEl) this.joystickZoneEl.classList.remove('active');
+      if (this.joystickKnobEl) this.joystickKnobEl.style.transform = 'translate(0px, 0px)';
+    }
+
+    updateJoystickFromClient(clientX, clientY) {
+      let rawDx, rawDy;
+      if (this.forceLandscape) {
+        // 顺时针旋转90°后的局部摇杆偏移映射
+        rawDx = clientY - this.joy.originY;
+        rawDy = -(clientX - this.joy.originX);
+      } else {
+        rawDx = clientX - this.joy.originX;
+        rawDy = clientY - this.joy.originY;
+      }
+      const len = Math.hypot(rawDx, rawDy);
+      const maxR = this.joy.maxRadius;
+      const clamped = Math.min(len, maxR);
+      const nx = len > 3 ? (rawDx / len) * (clamped / maxR) : 0;
+      const ny = len > 3 ? (rawDy / len) * (clamped / maxR) : 0;
+      this.joy.dx = nx;
+      this.joy.dy = ny;
+      if (len > 6) {
+        this.joy.lastDirX = rawDx / len;
+        this.joy.lastDirY = rawDy / len;
+      }
+      const kx = Math.round(nx * maxR);
+      const ky = Math.round(ny * maxR);
+      if (this.joystickKnobEl) {
+        this.joystickKnobEl.style.transform = `translate(${kx}px, ${ky}px)`;
+      }
+    }
+
     bindEvents() {
       window.addEventListener('resize', () => this.handleResize());
       window.addEventListener('orientationchange', () => setTimeout(() => this.handleResize(), 120));
+
+      // ===== 手机端防双击放大 / 双指缩放终极防护（兼容多点触控摇杆+技能） =====
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => {
+        document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+      });
+      document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+      document.addEventListener('touchmove', e => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+      let lastTouchEndAt = 0;
+      document.addEventListener('touchend', e => {
+        const now = performance.now();
+        // 阻止 iOS Safari / 微信内置浏览器快速连续点击触发页面放大
+        if (now - lastTouchEndAt <= 340) {
+          const target = e.target;
+          // 保留顶部普通菜单按钮的 click，其余游戏区/技能/摇杆一律拦截防放大
+          if (!target || !target.closest('#btn-mute, #btn-restart, #btn-retry, #btn-force-landscape')) {
+            e.preventDefault();
+          }
+        }
+        lastTouchEndAt = now;
+      }, { passive: false });
+
+      // ===== 手机左下虚拟摇杆（独立 pointerId，可与右手技能/命盘同时多点操作） =====
+      if (this.joystickZoneEl) {
+        this.joystickZoneEl.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+          e.preventDefault();
+          if (this.gameOver || this.weaponPickPause) return;
+          global.SFX.init();
+          this.dismissHint();
+          this.joy.active = true;
+          this.joy.pointerId = e.pointerId;
+          const rect = this.joystickBaseEl.getBoundingClientRect();
+          this.joy.originX = rect.left + rect.width / 2;
+          this.joy.originY = rect.top + rect.height / 2;
+          this.joystickZoneEl.classList.add('active');
+          this.player.moveTarget = null;
+          try { this.joystickZoneEl.setPointerCapture(e.pointerId); } catch (_) {}
+          this.updateJoystickFromClient(e.clientX, e.clientY);
+        });
+
+        this.joystickZoneEl.addEventListener('pointermove', e => {
+          if (!this.joy.active || e.pointerId !== this.joy.pointerId) return;
+          e.stopPropagation();
+          e.preventDefault();
+          this.updateJoystickFromClient(e.clientX, e.clientY);
+        });
+
+        const endJoy = e => {
+          if (!this.joy.active || e.pointerId !== this.joy.pointerId) return;
+          this.resetJoystick();
+        };
+        this.joystickZoneEl.addEventListener('pointerup', endJoy);
+        this.joystickZoneEl.addEventListener('pointercancel', endJoy);
+      }
 
       this.canvas.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -3563,6 +3981,11 @@ html, body {
     getSkillAim(useCursor, preferMoveDir) {
       const p = this.player;
       if (preferMoveDir) {
+        // 手机摇杆正在推动时，优先沿摇杆方向闪避！
+        if (this.joy.active && Math.hypot(this.joy.dx, this.joy.dy) > 0.14) {
+          const a = Math.atan2(this.joy.dy, this.joy.dx);
+          return { x: p.x + Math.cos(a) * 110, y: p.y + Math.sin(a) * 110, angle: a };
+        }
         if (useCursor && this.hasMousePos) {
           const d = dist(p.x, p.y, this.pointerWorld.x, this.pointerWorld.y);
           if (d > 10) return { x: this.pointerWorld.x, y: this.pointerWorld.y, angle: Math.atan2(this.pointerWorld.y - p.y, this.pointerWorld.x - p.x) };
@@ -3599,10 +4022,31 @@ html, body {
         const e = this.enemies[i];
         if (!e.alive) continue;
         if (e.state === 'dash' && dist(x, y, e.x, e.y) <= 56) return true;
-        if (e.state === 'windup' && e.stateTimer <= PERFECT_WINDOW + 0.05) {
+        if (e.state === 'windup' && e.stateTimer <= PERFECT_WINDOW + 0.08) {
           if (e.type === 'stone_sentinel' && dist(x, y, e.x, e.y) <= e.cfg.slamRadius + 8) return true;
           if (e.type === 'shadow_blade' && dist(x, y, e.x, e.y) <= 78) return true;
+          if (e.isBoss) {
+            if (e.bossActiveSkill === 'boss_ring' && dist(x, y, e.x, e.y) <= (e.phase2 ? 156 : 138) + 8) return true;
+            if (e.bossActiveSkill === 'boss_meteors' && e.bossZones) {
+              for (let k = 0; k < e.bossZones.length; k++) {
+                if (dist(x, y, e.bossZones[k].x, e.bossZones[k].y) <= e.bossZones[k].r + 8) return true;
+              }
+            }
+            if (e.bossActiveSkill === 'boss_cross' && this.pointInBossCross(x, y, e.x, e.y, e.telegraphAngle, 380, 20)) return true;
+          }
         }
+      }
+      return false;
+    }
+
+    pointInBossCross(px, py, bx, by, baseAngle, len, halfW) {
+      const dx = px - bx, dy = py - by;
+      for (let k = 0; k < 4; k++) {
+        const a = baseAngle + k * (Math.PI / 2);
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const along = dx * ca + dy * sa;
+        const perp = Math.abs(-dx * sa + dy * ca);
+        if (along >= -10 && along <= len && perp <= halfW) return true;
       }
       return false;
     }
@@ -3923,13 +4367,30 @@ html, body {
 
       enemy.hp -= dmg;
       enemy.hitFlash = 0.11;
-      if (stunSec && stunSec > enemy.stunTimer) {
+      if (stunSec && !enemy.isBoss && stunSec > enemy.stunTimer) {
         enemy.stunTimer = stunSec;
         if (enemy.state === 'windup') { enemy.state = 'chase'; enemy.attackCd = 0.85; }
       }
       if (knockForce && knockAngle !== undefined) {
-        enemy.vx += Math.cos(knockAngle) * knockForce;
-        enemy.vy += Math.sin(knockAngle) * knockForce;
+        const kbMul = enemy.isBoss ? 0.14 : 1;
+        enemy.vx += Math.cos(knockAngle) * knockForce * kbMul;
+        enemy.vy += Math.sin(knockAngle) * knockForce * kbMul;
+      }
+
+      // Boss 50% 血量触发二阶暴怒！
+      if (enemy.isBoss && !enemy.phase2 && enemy.hp > 0 && enemy.hp <= enemy.maxHp * 0.5) {
+        enemy.phase2 = true;
+        global.SFX.bossRoar();
+        this.addShake(7.0);
+        this.screenFlash = 0.3;
+        this.screenFlashColor = '#ff72a6';
+        this.effects.push({ kind: 'boss_nova_ring', x: enemy.x, y: enemy.y, radius: 135, timer: 0.45, maxTimer: 0.45 });
+        this.showBanner('魔尊暴怒 · 二阶煞气沸腾！');
+        this.addPopup(enemy.x, enemy.y - 54, '二阶觉醒！', '#ff7aa8', true);
+        // 仅在场上完全没有小怪时补 1 只提灯鬼点缀
+        if (this.enemies.filter(x => x.alive && !x.isBoss).length === 0) {
+          this.spawnSingleEnemy('torch_wraith', enemy.x > 520 ? 310 : 730, 326, 1.15);
+        }
       }
 
       global.SFX.hitEnemy(isCrit);
@@ -3947,11 +4408,18 @@ html, body {
         this.kills += 1;
         this.killChargeCount += 1;
         global.SFX.enemyDie();
-        this.addShake(2.4);
-        this.spawnBurst(enemy.x, enemy.y - 10, '#6effc2', 12, 82);
-        this.spawnBurst(enemy.x, enemy.y - 10, '#ff6d6d', 6, 62);
+        this.addShake(enemy.isBoss ? 8.5 : 2.4);
+        this.spawnBurst(enemy.x, enemy.y - 10, '#6effc2', enemy.isBoss ? 30 : 12, enemy.isBoss ? 135 : 82);
+        this.spawnBurst(enemy.x, enemy.y - 10, enemy.isBoss ? '#d27bff' : '#ff6d6d', enemy.isBoss ? 24 : 6, enemy.isBoss ? 110 : 62);
 
-        if (this.killChargeCount >= KILLS_PER_SPIN) {
+        if (enemy.isBoss) {
+          this.hitstop = 0.22;
+          this.screenFlash = 0.36;
+          this.screenFlashColor = '#ffe9a6';
+          global.SFX.swordDomainCast();
+          this.grantSpin('斩杀魔尊');
+          this.showBanner('斩杀墨渊魔尊 · 古刹清净！');
+        } else if (this.killChargeCount >= KILLS_PER_SPIN) {
           this.killChargeCount = 0;
           this.grantSpin('斩妖聚卦');
         }
@@ -3959,7 +4427,7 @@ html, body {
         this.orbs.push({
           x: enemy.x, y: enemy.y - 6,
           vx: (Math.random() - 0.5) * 55, vy: -30 - Math.random() * 20,
-          stones: enemy.cfg.stones, heal: 12, life: 14
+          stones: enemy.cfg.stones, heal: enemy.isBoss ? 80 : 12, life: 14
         });
         if (this.player.lockedTarget === enemy) this.player.lockedTarget = null;
       }
@@ -4141,7 +4609,24 @@ html, body {
 
       p.moving = false;
       const moveSpeed = this.getMoveSpeed();
-      if (p.moveTarget) {
+      const joyMag = this.joy.active ? Math.hypot(this.joy.dx, this.joy.dy) : 0;
+
+      if (joyMag > 0.12) {
+        // 手机虚拟摇杆 360° 丝滑操控
+        p.moveTarget = null;
+        const speedMul = Math.min(1, joyMag * 1.15);
+        const vx = (this.joy.dx / joyMag) * moveSpeed * speedMul * dt;
+        const vy = (this.joy.dy / joyMag) * moveSpeed * speedMul * dt;
+        const nx = p.x + vx;
+        const ny = p.y + vy;
+        if (isWalkable(nx, ny, p.radius)) { p.x = nx; p.y = ny; }
+        else if (isWalkable(nx, p.y, p.radius)) { p.x = nx; }
+        else if (isWalkable(p.x, ny, p.radius)) { p.y = ny; }
+        else { const c = clampToWalkable(nx, ny, p.radius); p.x = c.x; p.y = c.y; }
+        p.moving = true;
+        p.walkPhase += dt * 12;
+        if (Math.abs(this.joy.dx) > 0.15 && p.swingTimer <= 0) p.facing = this.joy.dx >= 0 ? 1 : -1;
+      } else if (p.moveTarget) {
         const dx = p.moveTarget.x - p.x;
         const dy = p.moveTarget.y - p.y;
         const d = Math.hypot(dx, dy);
@@ -4302,8 +4787,40 @@ html, body {
 
           if (d <= e.cfg.attackRange && e.attackCd <= 0) {
             e.state = 'windup';
-            e.stateTimer = e.cfg.windup;
-            e.telegraphAngle = Math.atan2(dy, dx);
+            if (e.isBoss) {
+              // Boss 轮流施放三大超大范围技能：幽冥巨环 / 十方血刃光束 / 九幽星陨阵
+              const skills = ['boss_ring', 'boss_cross', 'boss_meteors'];
+              const chosen = skills[e.bossSkillIdx % skills.length];
+              e.bossSkillIdx += 1;
+              e.bossActiveSkill = chosen;
+              const speedMul = e.phase2 ? 0.86 : 1.0;
+              if (chosen === 'boss_ring') {
+                e.stateTimer = 1.12 * speedMul;
+                e.windupMax = e.stateTimer;
+                this.addPopup(e.x, e.y - 54, '幽冥巨环！', '#e19cff', true);
+              } else if (chosen === 'boss_cross') {
+                e.stateTimer = 1.05 * speedMul;
+                e.windupMax = e.stateTimer;
+                e.telegraphAngle = (e.bossSkillIdx % 2 === 0) ? Math.PI / 4 : 0;
+                this.addPopup(e.x, e.y - 54, '十方血刃！', '#ff7a98', true);
+              } else {
+                e.stateTimer = 0.98 * speedMul;
+                e.windupMax = e.stateTimer;
+                const zones = [{ x: p.x, y: p.y, r: 58 }];
+                const extra = e.phase2 ? 6 : 4;
+                for (let k = 0; k < extra; k++) {
+                  const a = (k / extra) * Math.PI * 2 + Math.random() * 0.5;
+                  const distR = 80 + Math.random() * 145;
+                  const c = clampToWalkable(e.x + Math.cos(a) * distR, e.y + Math.sin(a) * distR, 14);
+                  zones.push({ x: c.x, y: c.y, r: 56 });
+                }
+                e.bossZones = zones;
+                this.addPopup(e.x, e.y - 54, '九幽星陨！', '#ff9b66', true);
+              }
+            } else {
+              e.stateTimer = e.cfg.windup;
+              e.telegraphAngle = Math.atan2(dy, dx);
+            }
           }
         } else if (e.state === 'windup') {
           e.stateTimer -= dt;
@@ -4360,6 +4877,51 @@ html, body {
         this.spawnBurst(e.x, e.y, '#ff7369', 12, 86);
         if (dist(e.x, e.y, p.x, p.y) <= e.cfg.slamRadius) this.damagePlayer(e.cfg.damage);
         e.state = 'chase'; e.attackCd = e.cfg.attackCd;
+      } else if (e.isBoss) {
+        const sk = e.bossActiveSkill;
+        const dmgScale = e.phase2 ? 1.15 : 1.0;
+        global.SFX.bossBlast();
+
+        if (sk === 'boss_ring') {
+          const rad = e.phase2 ? 156 : 138;
+          this.effects.push({ kind: 'boss_nova_ring', x: e.x, y: e.y, radius: rad, timer: 0.48, maxTimer: 0.48 });
+          this.addShake(7.8);
+          this.screenFlash = 0.24;
+          this.screenFlashColor = '#d48cff';
+          this.spawnBurst(e.x, e.y, '#c77dff', 26, 150);
+          this.spawnBurst(e.x, e.y, '#ff5978', 18, 125);
+          if (dist(e.x, e.y, p.x, p.y) <= rad) {
+            this.damagePlayer(Math.round(56 * dmgScale));
+          }
+        } else if (sk === 'boss_cross') {
+          this.effects.push({
+            kind: 'boss_cross_beam', x: e.x, y: e.y,
+            angle: e.telegraphAngle, len: 380, halfW: 18,
+            timer: 0.44, maxTimer: 0.44
+          });
+          this.addShake(7.0);
+          this.screenFlash = 0.22;
+          this.screenFlashColor = '#ff8aa6';
+          if (this.pointInBossCross(p.x, p.y, e.x, e.y, e.telegraphAngle, 380, 19)) {
+            this.damagePlayer(Math.round(48 * dmgScale));
+          }
+        } else if (sk === 'boss_meteors' && e.bossZones) {
+          let hitPlayer = false;
+          e.bossZones.forEach(z => {
+            this.effects.push({ kind: 'boss_meteor_impact', x: z.x, y: z.y, radius: z.r, timer: 0.45, maxTimer: 0.45 });
+            this.spawnBurst(z.x, z.y, '#ff7847', 14, 105);
+            this.spawnBurst(z.x, z.y, '#c27dff', 10, 88);
+            if (!hitPlayer && dist(z.x, z.y, p.x, p.y) <= z.r) {
+              hitPlayer = true;
+              this.damagePlayer(Math.round(44 * dmgScale));
+            }
+          });
+          this.addShake(7.2);
+          e.bossZones = null;
+        }
+        e.state = 'chase';
+        e.bossActiveSkill = null;
+        e.attackCd = e.phase2 ? 1.85 : 2.35;
       }
     }
 
@@ -4630,7 +5192,22 @@ html, body {
 
     syncHUD() {
       const p = this.player;
-      this.hudWave.textContent = `第 ${this.wave} 波`;
+      const boss = this.enemies.find(e => e.alive && e.isBoss);
+      if (this.bossHudEl) {
+        if (boss) {
+          this.bossHudEl.classList.remove('hidden');
+          this.bossNameEl.textContent = boss.cfg.name;
+          const bpct = clamp((boss.hp / boss.maxHp) * 100, 0, 100);
+          this.bossHpFillEl.style.width = bpct.toFixed(1) + '%';
+          this.bossHpFillEl.classList.toggle('phase2', !!boss.phase2);
+          this.bossHpTextEl.textContent = `${Math.max(0, Math.ceil(boss.hp))} / ${boss.maxHp}`;
+          this.bossPhaseBadgeEl.classList.toggle('hidden', !boss.phase2);
+        } else {
+          this.bossHudEl.classList.add('hidden');
+        }
+      }
+
+      this.hudWave.textContent = boss ? `BOSS 关 · 第 ${this.wave} 波` : `第 ${this.wave} 波`;
       this.hudTimer.textContent = this.formatTime(this.elapsed);
       this.hudObjective.textContent = this.enemies.length > 0 ? `余孽尚存 ${this.enemies.length}` : '灵雾聚拢中...';
       this.hudKillCharge.textContent = `蓄卦 ${this.killChargeCount}/${KILLS_PER_SPIN}`;
@@ -4902,6 +5479,37 @@ html, body {
         } else if (e.type === 'torch_wraith') {
           ctx.strokeStyle = `rgba(255, 132, 58, ${0.4 + pct * 0.6})`; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(e.x, e.y - 12, 9 + (1 - pct) * 12, 0, Math.PI * 2); ctx.stroke();
+        } else if (e.isBoss) {
+          const bPct = 1 - clamp(e.stateTimer / (e.windupMax || 1), 0, 1);
+          if (e.bossActiveSkill === 'boss_ring') {
+            const rad = e.phase2 ? 156 : 138;
+            ctx.fillStyle = 'rgba(184, 34, 96, 0.14)';
+            ctx.beginPath(); ctx.ellipse(e.x, e.y, rad, rad * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(218, 48, 128, 0.24)';
+            ctx.beginPath(); ctx.ellipse(e.x, e.y, rad * bPct, rad * 0.68 * bPct, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#ff5488'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.ellipse(e.x, e.y, rad, rad * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = 'rgba(186, 122, 255, 0.75)'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.ellipse(e.x, e.y, rad * 0.66, rad * 0.66 * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+          } else if (e.bossActiveSkill === 'boss_cross') {
+            for (let k = 0; k < 4; k++) {
+              const a = e.telegraphAngle + k * (Math.PI / 2);
+              ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(a);
+              ctx.fillStyle = 'rgba(255, 48, 96, 0.16)'; ctx.fillRect(0, -17, 380, 34);
+              ctx.fillStyle = 'rgba(255, 76, 126, 0.36)'; ctx.fillRect(0, -17 * bPct, 380, 34 * bPct);
+              ctx.strokeStyle = '#ff688e'; ctx.lineWidth = 1.5; ctx.strokeRect(0, -17, 380, 34);
+              ctx.restore();
+            }
+          } else if (e.bossActiveSkill === 'boss_meteors' && e.bossZones) {
+            e.bossZones.forEach(z => {
+              ctx.fillStyle = 'rgba(235, 58, 86, 0.16)';
+              ctx.beginPath(); ctx.ellipse(z.x, z.y, z.r, z.r * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = 'rgba(255, 102, 74, 0.28)';
+              ctx.beginPath(); ctx.ellipse(z.x, z.y, z.r * bPct, z.r * 0.68 * bPct, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = '#ff6a64'; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.ellipse(z.x, z.y, z.r, z.r * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+            });
+          }
         }
       }
 
@@ -5099,9 +5707,17 @@ html, body {
     }
 
     drawEnemy(ctx, e) {
-      const hover = e.type === 'torch_wraith'
-        ? Math.sin(e.bobPhase) * 2.8 - 3
-        : Math.abs(Math.sin(e.bobPhase)) * -1.4;
+      const hover = e.isBoss
+        ? Math.sin(e.bobPhase * 0.85) * 3.5 - 5
+        : (e.type === 'torch_wraith' ? Math.sin(e.bobPhase) * 2.8 - 3 : Math.abs(Math.sin(e.bobPhase)) * -1.4);
+
+      // Boss 脚下诡异紫红魔纹光环
+      if (e.isBoss) {
+        const pulse = 0.72 + Math.sin(this.time * 4.5) * 0.25;
+        ctx.strokeStyle = e.phase2 ? `rgba(255, 86, 136, ${0.75 * pulse})` : `rgba(186, 118, 255, ${0.62 * pulse})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(e.x, e.y + 3, 28, 13, 0, 0, Math.PI * 2); ctx.stroke();
+      }
 
       ctx.fillStyle = 'rgba(4, 12, 16, 0.48)';
       ctx.beginPath(); ctx.ellipse(e.x, e.y + 2, e.cfg.radius, 5, 0, 0, Math.PI * 2); ctx.fill();
@@ -5139,11 +5755,14 @@ html, body {
         ctx.stroke();
       }
 
-      const bw = e.type === 'stone_sentinel' ? 34 : 24;
-      const bx = Math.round(e.x - bw / 2);
-      const by = Math.round(e.y - e.cfg.spriteH - 4);
-      ctx.fillStyle = 'rgba(5, 12, 16, 0.85)'; ctx.fillRect(bx - 1, by - 1, bw + 2, 4);
-      ctx.fillStyle = '#e84752'; ctx.fillRect(bx, by, Math.max(1, Math.round(bw * clamp(e.hp / e.maxHp, 0, 1))), 2);
+      // Boss 使用顶部大血条，小怪保留头顶迷你血条
+      if (!e.isBoss) {
+        const bw = e.type === 'stone_sentinel' ? 34 : 24;
+        const bx = Math.round(e.x - bw / 2);
+        const by = Math.round(e.y - e.cfg.spriteH - 4);
+        ctx.fillStyle = 'rgba(5, 12, 16, 0.85)'; ctx.fillRect(bx - 1, by - 1, bw + 2, 4);
+        ctx.fillStyle = '#e84752'; ctx.fillRect(bx, by, Math.max(1, Math.round(bw * clamp(e.hp / e.maxHp, 0, 1))), 2);
+      }
     }
 
     drawProjectilesAndFX(ctx) {
@@ -5242,7 +5861,46 @@ html, body {
 
       for (let i = 0; i < this.effects.length; i++) {
         const ef = this.effects[i];
-        if (ef.kind === 'thunder_bolt' || ef.kind === 'mini_thunder') {
+        if (ef.kind === 'boss_nova_ring') {
+          const a = clamp(ef.timer / ef.maxTimer, 0, 1);
+          const r = ef.radius * (0.25 + (1 - a) * 0.85);
+          ctx.save();
+          ctx.fillStyle = `rgba(176, 46, 134, ${0.28 * a})`;
+          ctx.beginPath(); ctx.ellipse(ef.x, ef.y, r, r * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = `rgba(255, 108, 158, ${a})`; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.ellipse(ef.x, ef.y, r, r * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = `rgba(196, 248, 255, ${a})`; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(ef.x, ef.y, r * 0.86, r * 0.86 * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        } else if (ef.kind === 'boss_cross_beam') {
+          const a = clamp(ef.timer / ef.maxTimer, 0, 1);
+          for (let k = 0; k < 4; k++) {
+            const ang = ef.angle + k * (Math.PI / 2);
+            ctx.save(); ctx.translate(ef.x, ef.y); ctx.rotate(ang);
+            ctx.fillStyle = `rgba(218, 42, 118, ${0.52 * a})`; ctx.fillRect(0, -18 * a, ef.len, 36 * a);
+            ctx.fillStyle = `rgba(255, 146, 208, ${0.85 * a})`; ctx.fillRect(0, -9 * a, ef.len, 18 * a);
+            ctx.fillStyle = `rgba(255, 250, 255, ${a})`; ctx.fillRect(0, -3.5 * a, ef.len, 7 * a);
+            ctx.restore();
+          }
+        } else if (ef.kind === 'boss_meteor_impact') {
+          const a = clamp(ef.timer / ef.maxTimer, 0, 1);
+          ctx.save();
+          // 从天坠落的巨大紫红陨星光柱
+          const dropY = ef.y - 240 * Math.max(0, a - 0.55) * 2;
+          ctx.fillStyle = `rgba(196, 56, 134, ${0.42 * a})`;
+          ctx.fillRect(ef.x - 18, dropY - 120, 36, 120);
+          ctx.fillStyle = `rgba(255, 152, 82, ${0.75 * a})`;
+          ctx.beginPath(); ctx.arc(ef.x, dropY, 16 * a + 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(255, 245, 210, ${a})`;
+          ctx.beginPath(); ctx.arc(ef.x, dropY, 8 * a + 2, 0, Math.PI * 2); ctx.fill();
+          // 地面爆炸大光环
+          const rr = ef.radius * (0.4 + (1 - a) * 0.72);
+          ctx.fillStyle = `rgba(255, 86, 62, ${0.22 * a})`;
+          ctx.beginPath(); ctx.ellipse(ef.x, ef.y, rr, rr * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = `rgba(255, 186, 108, ${a})`; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.ellipse(ef.x, ef.y, rr, rr * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        } else if (ef.kind === 'thunder_bolt' || ef.kind === 'mini_thunder') {
           const a = clamp(ef.timer / ef.maxTimer, 0, 1);
           const isMini = ef.kind === 'mini_thunder';
           const h = isMini ? 140 : 340;
@@ -5315,7 +5973,13 @@ html, body {
       mctx.fillStyle = '#ff5762';
       for (let i = 0; i < this.enemies.length; i++) {
         const e = this.enemies[i];
-        mctx.fillRect(Math.round(e.x * sx) - 1, Math.round(e.y * sy) - 1, 3, 3);
+        if (e.isBoss) {
+          mctx.fillStyle = '#df7cff';
+          mctx.fillRect(Math.round(e.x * sx) - 3, Math.round(e.y * sy) - 3, 6, 6);
+          mctx.fillStyle = '#ff5762';
+        } else {
+          mctx.fillRect(Math.round(e.x * sx) - 1, Math.round(e.y * sy) - 1, 3, 3);
+        }
       }
 
       mctx.fillStyle = '#7effc4';
