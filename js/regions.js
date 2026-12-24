@@ -8,7 +8,7 @@
     {
       name: '古潭残阵',
       lord: '黑煞教主',
-      preview: 'assets/scenes/preview_pool.png',
+      preview: 'assets/scenes/preview_pool.jpg',
       theme: '#56e8b5',
       rooms: ['外阵 · 浅潭水台', '幽廊 · 沉碑双桥', '禁室 · 聚煞石殿', '魔坛 · 血凝祭台'],
       story: '他曾守护古潭。为救夭亡的弟子，他将一门魂魄炼进血阵，至今还在等一声师父。',
@@ -23,7 +23,7 @@
     {
       name: '赤焰峡',
       lord: '焚炉真人',
-      preview: 'assets/scenes/preview_canyon.png',
+      preview: 'assets/scenes/preview_canyon.jpg',
       theme: '#ff9648',
       rooms: ['峡口 · 断桥火道', '熔廊 · 铁索双崖', '丹窟 · 地火禁室', '炉坛 · 焚天古鼎'],
       story: '地火倒灌那夜，他亲手合上炉门，将同门封在火海里。此后每一声锤响，都是有人在敲门。',
@@ -38,7 +38,7 @@
     {
       name: '霜天台',
       lord: '照雪宫主',
-      preview: 'assets/scenes/preview_frost.png',
+      preview: 'assets/scenes/preview_frost.jpg',
       theme: '#89dcff',
       rooms: ['雪径 · 冰阶前庭', '寒廊 · 霜林双桥', '镜殿 · 玄冰禁室', '雪坛 · 归墟冰台'],
       story: '她以千年修为冻结山巅，想留住故乡最后一天的春色。冰封的城中，已无人记得她的名字。',

@@ -96,6 +96,7 @@
         this.unsaved = true;
       }
       this.validKit();
+      this.preloadAssets();
       $('enter-life').onclick = () => this.home();
       $('pack-btn').onclick = () => this.bag();
       $('return-btn').onclick = () => this.bag();
@@ -103,6 +104,21 @@
         const b = e.target.closest('button[data-act]');
         if (b && !b.disabled) this.act(b.dataset.act);
       };
+    }
+
+    preloadAssets() {
+      const urls = [
+        'shops.jpg',
+        'assets/scenes/scene_brew.jpg',
+        'assets/scenes/scene_cultivate.jpg',
+        'assets/scenes/scene_market.jpg',
+        'assets/scenes/preview_pool.jpg',
+        'assets/scenes/preview_canyon.jpg',
+        'assets/scenes/preview_frost.jpg'
+      ];
+      setTimeout(() => {
+        for (const u of urls) { const img = new Image(); img.decoding = 'async'; img.src = u; }
+      }, 200);
     }
 
     save() {
@@ -380,11 +396,11 @@
       } else if (t === 'upgrade') {
         backdrop = `<div class="scene-bg scene-hall-bg">${Hall.stage(d.tier, -1, '', true)}<div class="scene-vignette"></div></div>`;
       } else if (t === 'brew') {
-        backdrop = `<div class="scene-bg scene-img" style="background-image:url('assets/scenes/scene_brew.png')"><div class="sparks"></div><div class="scene-vignette right-fade"></div></div>`;
+        backdrop = `<div class="scene-bg scene-img" style="background-image:url('assets/scenes/scene_brew.jpg')"><div class="sparks"></div><div class="scene-vignette right-fade"></div></div>`;
       } else if (t === 'up' || t === 'kit') {
-        backdrop = `<div class="scene-bg scene-img" style="background-image:url('assets/scenes/scene_cultivate.png')"><div class="sparks cyan"></div><div class="scene-vignette ${t === 'up' ? 'right-fade' : 'bottom-fade'}"></div></div>`;
+        backdrop = `<div class="scene-bg scene-img" style="background-image:url('assets/scenes/scene_cultivate.jpg')"><div class="sparks cyan"></div><div class="scene-vignette ${t === 'up' ? 'right-fade' : 'bottom-fade'}"></div></div>`;
       } else if (t === 'market') {
-        backdrop = `<div class="scene-bg scene-img" style="background-image:url('assets/scenes/scene_market.png')"><div class="sparks violet"></div><div class="scene-vignette bottom-fade"></div></div>`;
+        backdrop = `<div class="scene-bg scene-img" style="background-image:url('assets/scenes/scene_market.jpg')"><div class="sparks violet"></div><div class="scene-vignette bottom-fade"></div></div>`;
       } else {
         backdrop = `<div class="scene-bg scene-moon"><div class="scene-vignette"></div></div>`;
       }

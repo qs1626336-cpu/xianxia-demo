@@ -1355,7 +1355,7 @@ html, body {
 #stage-shell.force-landscape .wheel-flame-canvas { width: 132px; height: 132px; }
 
 /* 月照古潭 */
-#moon-gate{position:absolute;inset:0;z-index:99;overflow:hidden;background:linear-gradient(90deg,#020b1599,transparent 58%),url("moon.png") 69% center/cover no-repeat #071620;container-type:size}
+#moon-gate{position:absolute;inset:0;z-index:99;overflow:hidden;background:linear-gradient(90deg,#020b1599,transparent 58%),url("moon.jpg") 69% center/cover no-repeat #071620;container-type:size}
 #moon-gate.hidden,#btn-beyond.hidden{display:none}
 .gate-copy{position:absolute;left:6.6%;top:49%;transform:translateY(-45%);width:39%;text-align:center;font-family:KaiTi,STKaiti,"Kaiti SC",serif;color:#f9edca;filter:drop-shadow(0 3px 6px #0009)}
 .chapter,.gate-line{display:flex;align-items:center;justify-content:center;gap:1.1cqw;color:#f6cb8f;font-size:clamp(12px,1.45cqw,26px);letter-spacing:.23em}
@@ -1416,7 +1416,7 @@ html, body {
 #enter-run,#enter-help{display:inline-block;font-size:clamp(13px,1.35cqw,24px);padding:2.5cqh .85em 1cqh;color:#ffe8bc}
 #enter-run:hover,#enter-help:hover{color:white;text-shadow:0 0 8px gold}
 #estate[hidden],#trip-panel[hidden],.exploring #btn-restart{display:none}
-#estate{position:absolute;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#03101bd6,#05121a52),url("moon.png") center/cover;container-type:size}
+#estate{position:absolute;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#03101bd6,#05121a52),url("moon.jpg") center/cover;container-type:size}
 #estate,#estate *{touch-action:pan-y}
 .folio{width:min(900px,92%);max-height:94%;overflow-y:auto;padding:clamp(12px,3.7cqh,34px) clamp(17px,3.3cqw,45px);color:#e6e5d5;background:linear-gradient(125deg,#122e34fb,#061420fa 70%,#192830fa);box-shadow:0 0 0 4px #071019,0 0 0 5px #99784d,0 16px 80px #000a;border:1px solid #957449;scrollbar-width:thin;font:15px/1.55 "Microsoft YaHei",sans-serif}
 .folio header,.folio footer,.heading,.ledger{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -1463,11 +1463,11 @@ html, body {
 
 .folio button.chosen{box-shadow:inset 0 -3px #d1b368;border-color:#eec37d;background:#214640}.folio button.item.chosen strong:before{content:"◆ ";font-size:.72em;color:#f9d17c}.folio button.item:not(:disabled):hover{border-color:#f9d17c}.folio button:focus-visible{outline:2px solid #fff9ca}.folio button.item:disabled{opacity:.69}
 
-#estate{background:linear-gradient(110deg,#051321de,#080d18a6),url("moon.png") center/cover}
+#estate{background:linear-gradient(110deg,#051321de,#080d18a6),url("moon.jpg") center/cover}
 #estate .folio{width:min(1050px,94%);padding:clamp(10px,2.6cqh,25px) clamp(16px,2.6cqw,34px)}
 .folio header{font-size:14px;padding-bottom:7px}.folio .heading{margin:10px 0}.folio .heading h2{font-size:clamp(21px,2.4cqw,34px)}
 .folio nav{gap:5px}.folio nav button{padding:5px 12px}.folio footer{margin-top:10px;padding-top:10px}
-.hall{isolation:isolate;overflow:hidden;position:relative;aspect-ratio:3/1;background:url("shops.png") center top/100% 300%;border:1px solid #ab8454;container-type:inline-size;image-rendering:pixelated;box-shadow:inset 0 -15px 30px #07132270}
+.hall{isolation:isolate;overflow:hidden;position:relative;aspect-ratio:3/1;background:url("shops.jpg") center top/100% 300%;border:1px solid #ab8454;container-type:inline-size;image-rendering:pixelated;box-shadow:inset 0 -15px 30px #07132270}
 .hall1{background-position:center center}.hall2{background-position:center bottom}
 .actor{position:absolute;width:14%;bottom:7%;left:26%;filter:drop-shadow(1px 2px 2px #150c1b80)}
 .actor canvas{width:100%;display:block;image-rendering:pixelated;animation:breathe 2s steps(3) infinite}
@@ -1499,7 +1499,7 @@ html, body {
 .folio .ledger{margin-top:7px}.folio .ledger b{margin-left:3px}
 .folio .shop-info{display:flex;gap:10px;align-items:center;justify-content:space-between;color:#ffe0a1;margin:7px 0}
 .folio .shop-info small{color:#bed7d0}
-.folio .view{height:84px;margin:-8px -8px 10px;background:url("shops.png") center top/100% 300%;image-rendering:pixelated}
+.folio .view{height:84px;margin:-8px -8px 10px;background:url("shops.jpg") center top/100% 300%;image-rendering:pixelated}
 .view.lv1{background-position:center}.view.lv2{background-position:bottom}
 .folio .route{height:65px;position:relative;display:grid;place-items:center;overflow:hidden;margin-bottom:9px;background:radial-gradient(ellipse,#23645c,#07131e)}
 .route.r1{background:radial-gradient(ellipse,#984928,#2e1022)}.route.r2{background:radial-gradient(ellipse,#497fa9,#0d1b39)}
@@ -1567,7 +1567,7 @@ html, body {
   image-rendering:pixelated;
 }
 .scene-bg.scene-moon{
-  background:radial-gradient(circle at 30% 25%,#163344aa,transparent 55%),url("moon.png") center/cover;
+  background:radial-gradient(circle at 30% 25%,#163344aa,transparent 55%),url("moon.jpg") center/cover;
   image-rendering:pixelated;
 }
 .scene-hall-bg .hall.hall-full{
@@ -1757,7 +1757,7 @@ html, body {
 .scene-dock .wares strong{font:bold 15px KaiTi,serif;color:#ffe4ae;display:block;line-height:1.25}
 .scene-dock .wares strong .qty{font:bold 12px sans-serif;color:#8cffcb;margin-left:4px}
 .scene-dock .wares small{display:block;font-size:11.5px;color:#b6cecc;margin-top:2px;line-height:1.35}
-.scene-dock .view{height:76px;margin:-4px -4px 6px;background:url("shops.png") center top/100% 300%;image-rendering:pixelated;border:1px solid rgba(206,168,104,0.35)}
+.scene-dock .view{height:76px;margin:-4px -4px 6px;background:url("shops.jpg") center top/100% 300%;image-rendering:pixelated;border:1px solid rgba(206,168,104,0.35)}
 .scene-dock .view.lv1{background-position:center}.scene-dock .view.lv2{background-position:bottom}
 
 /* 材料栏（带像素图标） */
