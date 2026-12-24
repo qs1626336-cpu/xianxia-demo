@@ -13,20 +13,20 @@
 
   const ENEMY_TYPES = {
     shadow_blade: {
-      name: '魔道散修', sprite: 'shadow_blade', hp: 130, speed: 74, radius: 12, spriteH: 34,
-      attackRange: 64, windup: 0.56, attackCd: 1.65, damage: 25, stones: 4
+      name: '魔道散修', sprite: 'shadow_blade', hp: 175, speed: 82, radius: 12, spriteH: 34,
+      attackRange: 66, windup: 0.50, attackCd: 1.38, damage: 34, stones: 5
     },
     torch_wraith: {
-      name: '炼尸宗邪修', sprite: 'torch_wraith', hp: 108, speed: 52, radius: 12, spriteH: 36,
-      attackRange: 175, preferredDist: 142, windup: 0.68, attackCd: 2.15, damage: 21, stones: 5
+      name: '炼尸宗邪修', sprite: 'torch_wraith', hp: 148, speed: 58, radius: 12, spriteH: 36,
+      attackRange: 185, preferredDist: 146, windup: 0.62, attackCd: 1.82, damage: 29, stones: 6
     },
     stone_sentinel: {
-      name: '上古石傀', sprite: 'stone_sentinel', hp: 245, speed: 38, radius: 16, spriteH: 44,
-      attackRange: 54, slamRadius: 64, windup: 0.88, attackCd: 2.55, damage: 42, stones: 9
+      name: '上古石傀', sprite: 'stone_sentinel', hp: 340, speed: 44, radius: 16, spriteH: 44,
+      attackRange: 58, slamRadius: 72, windup: 0.80, attackCd: 2.15, damage: 56, stones: 11
     },
     boss_demon: {
-      name: '黑煞教主 · 血凝煞尊', sprite: 'boss_demon', isBoss: true, hp: 2200, speed: 46, radius: 22, spriteH: 60,
-      attackRange: 300, windup: 1.05, attackCd: 2.4, damage: 52, stones: 50
+      name: '黑煞教主 · 血凝煞尊', sprite: 'boss_demon', isBoss: true, hp: 3000, speed: 50, radius: 22, spriteH: 60,
+      attackRange: 305, windup: 0.96, attackCd: 2.0, damage: 66, stones: 55
     }
   };
 

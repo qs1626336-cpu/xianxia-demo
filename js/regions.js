@@ -8,6 +8,7 @@
     {
       name: '古潭残阵',
       lord: '黑煞教主',
+      previewKey: 'preview_pool',
       preview: 'assets/scenes/preview_pool.jpg',
       theme: '#56e8b5',
       rooms: ['外阵 · 浅潭水台', '幽廊 · 沉碑双桥', '禁室 · 聚煞石殿', '魔坛 · 血凝祭台'],
@@ -23,6 +24,7 @@
     {
       name: '赤焰峡',
       lord: '焚炉真人',
+      previewKey: 'preview_canyon',
       preview: 'assets/scenes/preview_canyon.jpg',
       theme: '#ff9648',
       rooms: ['峡口 · 断桥火道', '熔廊 · 铁索双崖', '丹窟 · 地火禁室', '炉坛 · 焚天古鼎'],
@@ -38,6 +40,7 @@
     {
       name: '霜天台',
       lord: '照雪宫主',
+      previewKey: 'preview_frost',
       preview: 'assets/scenes/preview_frost.jpg',
       theme: '#89dcff',
       rooms: ['雪径 · 冰阶前庭', '寒廊 · 霜林双桥', '镜殿 · 玄冰禁室', '雪坛 · 归墟冰台'],

@@ -58,7 +58,7 @@
  function resolve(g,b){
    const {i,z,zones,color}=b.cast,p=g.player,t=g.estate.trip;
    const hit=zones.some(o=>inside(o,p.x,p.y)),landed=hit&&p.invulnTimer<=0;
-   if(hit)g.damagePlayer(Math.round(([46,32,58][i]+6*z)*(b.phase2?1.12:1)));
+   if(hit)g.damagePlayer(Math.round(([58,42,74][i]+8*z)*(b.phase2?1.16:1)));
    if(z===0&&i===0&&landed){
      const n=Math.min(b.maxHp-b.hp,Math.ceil(b.maxHp*.035));b.hp+=n;
      g.addPopup(b.x,b.y-88,'摄魂 +'+n,color,true);
@@ -74,8 +74,8 @@
    t.blast={zones,color,z,life:.38};
    g.addShake(i===2?6:3);globalThis.SFX.bossBlast();
    for(const o of zones)g.spawnBurst(o.x,o.y,color,16,120);
-   b.cast=null;b.bossActiveSkill=null;b.state='chase';b.attackCd=b.phase2?.95:1.45;
-   if(i===2){b.opening=2;b.attackCd=2.45;g.showBanner('破绽 · 伤害提升 35%')}
+   b.cast=null;b.bossActiveSkill=null;b.state='chase';b.attackCd=b.phase2?.80:1.22;
+   if(i===2){b.opening=2;b.attackCd=2.15;g.showBanner('破绽 · 伤害提升 35%')}
  }
  function tick(g,dt){
    const t=g.estate.trip,p=g.player;t.frozen=false;
@@ -84,7 +84,7 @@
      f.life-=dt;f.cool-=dt;
      if(!f.zones.some(o=>inside(o,p.x,p.y)))continue;
      if(f.z===2)t.frozen=true;
-     if(f.z===1&&f.cool<=0){f.cool=.68;g.damagePlayer(14)}
+     if(f.z===1&&f.cool<=0){f.cool=.60;g.damagePlayer(20)}
    }
    t.fields=t.fields.filter(f=>f.life>0)
  }

@@ -107,18 +107,10 @@
     }
 
     preloadAssets() {
-      const urls = [
-        'shops.jpg',
-        'assets/scenes/scene_brew.jpg',
-        'assets/scenes/scene_cultivate.jpg',
-        'assets/scenes/scene_market.jpg',
-        'assets/scenes/preview_pool.jpg',
-        'assets/scenes/preview_canyon.jpg',
-        'assets/scenes/preview_frost.jpg'
-      ];
+      // 6 张新场景与地图预览已内联在 js/sceneData.js（零请求秒出），仅需预热 shops.jpg
       setTimeout(() => {
-        for (const u of urls) { const img = new Image(); img.decoding = 'async'; img.src = u; }
-      }, 200);
+        const img = new Image(); img.decoding = 'async'; img.src = 'shops.jpg?v=20261224c';
+      }, 150);
     }
 
     save() {
@@ -216,17 +208,20 @@
       return shelf1 + shelf2;
     }
 
-    // 三境真实像素风景预览（替代色块）+ 4 间秘室说明 + 未解锁暗色灰化
+    // 三境真实像素风景预览（内联 Base64 <img> 零请求秒出）+ 4 间秘室说明 + 未解锁暗色灰化
     routes() {
+      const art = window.SCENE_ART || {};
       return '<div class="wares three route-cards">' + Regions.list.map((v, i) => {
         const locked = i > this.data.reach;
+        const imgSrc = art[v.previewKey] || v.preview;
         const sub = ['4 间相连古潭秘室 · 递进魔群', '4 间险峡栈桥熔窟 · 地火灼烧', '4 间霜林镜殿冰台 · 极寒减速'][i];
         const tag = locked
           ? `<span class="state-tag state-locked">未解锁 · 需击败${Regions.list[i - 1].lord}并撤离</span>`
           : `<span class="state-tag state-buy">点击整备 · 掉 ${v.reward}</span>`;
         return button(
           'zone' + i,
-          `<div class="route-art" style="background-image:url('${v.preview}')">
+          `<div class="route-art">
+            <img class="route-art-img" src="${imgSrc}" alt="${v.name}">
             <span class="route-badge">${locked ? '封印未启' : '4 室探索'}</span>
             ${locked ? '<div class="route-lock-veil">暂未解锁</div>' : ''}
           </div>
@@ -248,7 +243,7 @@
       const t = this.trip, g = this.g, z = t.zone;
       t.boss = true;
       if (this.roomTracker) this.roomTracker.hidden = true;
-      const b = g.spawnSingleEnemy('boss_demon', 520, 275, [1, 1.48, 2.05][z]);
+      const b = g.spawnSingleEnemy('boss_demon', 520, 275, [1.25, 1.85, 2.55][z]);
       b.cfg = { ...b.cfg, name: Regions.list[z].lord };
       b.region = z;
       b.bossSkillIdx = 0;
@@ -386,7 +381,8 @@
         topNav = button(this.trial ? 'gate' : 'routes', '返回上一步', 'scene-pill');
       }
 
-      // 2. 全屏像素场景层（每个休整地点各占整张全屏）
+      // 2. 全屏像素场景层（内联图秒出 + 丹炉火焰/主角打坐/黑市商人动态像素层）
+      const art = window.SCENE_ART || {};
       let backdrop = '';
       if (t === 'home') {
         backdrop = `<div class="scene-bg scene-hall-bg">${Hall.stage(d.tier, -1, '', true)}</div>`;
@@ -396,11 +392,14 @@
       } else if (t === 'upgrade') {
         backdrop = `<div class="scene-bg scene-hall-bg">${Hall.stage(d.tier, -1, '', true)}<div class="scene-vignette"></div></div>`;
       } else if (t === 'brew') {
-        backdrop = `<div class="scene-bg scene-img" style="background-image:url('assets/scenes/scene_brew.jpg')"><div class="sparks"></div><div class="scene-vignette right-fade"></div></div>`;
-      } else if (t === 'up' || t === 'kit') {
-        backdrop = `<div class="scene-bg scene-img" style="background-image:url('assets/scenes/scene_cultivate.jpg')"><div class="sparks cyan"></div><div class="scene-vignette ${t === 'up' ? 'right-fade' : 'bottom-fade'}"></div></div>`;
+        backdrop = `<div class="scene-bg scene-img"><img class="scene-bg-img" src="${art.scene_brew || 'assets/scenes/scene_brew.jpg'}" alt=""><canvas class="scene-fx-canvas" data-scene-fx="brew"></canvas><div class="scene-vignette right-fade"></div></div>`;
+      } else if (t === 'up') {
+        backdrop = `<div class="scene-bg scene-img"><img class="scene-bg-img" src="${art.scene_cultivate || 'assets/scenes/scene_cultivate.jpg'}" alt=""><canvas class="scene-fx-canvas" data-scene-fx="cultivate"></canvas><div class="scene-vignette right-fade"></div></div>`;
+      } else if (t === 'kit') {
+        backdrop = `<div class="scene-bg scene-img"><img class="scene-bg-img" src="${art.scene_cultivate || 'assets/scenes/scene_cultivate.jpg'}" alt=""><div class="sparks cyan"></div><div class="scene-vignette bottom-fade"></div></div>`;
       } else if (t === 'market') {
-        backdrop = `<div class="scene-bg scene-img" style="background-image:url('assets/scenes/scene_market.jpg')"><div class="sparks violet"></div><div class="scene-vignette bottom-fade"></div></div>`;
+        const mLine = msg && msg.includes('行囊') ? '嘿嘿，好眼力……此宝与道友有缘。' : '鬼市夜开，灵石换宝……镇阁奇宝只待破境有缘人。';
+        backdrop = `<div class="scene-bg scene-img"><img class="scene-bg-img" src="${art.scene_market || 'assets/scenes/scene_market.jpg'}" alt=""><canvas class="scene-fx-canvas" data-scene-fx="market"></canvas><div class="market-speech"><span class="ms-name">鬼市掌柜</span>${mLine}</div><div class="scene-vignette bottom-fade"></div></div>`;
       } else {
         backdrop = `<div class="scene-bg scene-moon"><div class="scene-vignette"></div></div>`;
       }
@@ -565,6 +564,7 @@
 
       Hall.mount();
       if (window.PixelIcons) window.PixelIcons.renderAll(this.box);
+      if (window.SceneFx) window.SceneFx.mount(this.box);
       if (t === 'lore' || t === 'prize') {
         Wonders.showcase(this);
         const sheet = $('lord-art');
@@ -583,8 +583,8 @@
       if (id.startsWith('expand')) { d.money -= [0, 120, 420][j]; d.tier = j; this.save(); return this.home(Hall.tiers[j] + ' 落成！'); }
       if (id === 'ascend') { d.realm = 1; d.money -= 150; this.save(); this.paint('突破筑基成功 · 气血上限 +80'); return; }
       if (id.startsWith('buy')) { d.money -= [180, 40, 65, 80][j]; if (j) d.seals[j] = true; else d.arms[1] = true; this.save(); this.paint('已收入行囊'); return; }
-      if (id === 'gate') { this.visible = false; this.box.hidden = true; this.g.gate.classList.remove('hidden'); this.g.atGate = true; this.g.tutorialOpen = true; globalThis.SFX.setBossMode(false); return; }
-      if (id === 'go' && this.trial) { this.visible = false; this.box.hidden = true; Regions.select(this.g, 0, 3); this.g.closeTutorial(); this.g.resetRun(); return; }
+      if (id === 'gate') { if (window.SceneFx) window.SceneFx.stop(); this.visible = false; this.box.hidden = true; this.g.gate.classList.remove('hidden'); this.g.atGate = true; this.g.tutorialOpen = true; globalThis.SFX.setBossMode(false); return; }
+      if (id === 'go' && this.trial) { if (window.SceneFx) window.SceneFx.stop(); this.visible = false; this.box.hidden = true; Regions.select(this.g, 0, 3); this.g.closeTutorial(); this.g.resetRun(); return; }
       if (id === 'go') return this.start();
       if (id === 'resume') return this.resume();
       if (id === 'leave') return this.bank(this.trip.bag, this.g.stones);
@@ -725,10 +725,10 @@
     // 随房间深度递进刷新越来越强的妖魔配置（Room 0 -> Room 3 阶梯成长）
     spawnRoomEnemies(roomIdx) {
       const g = this.g, t = this.trip, z = t.zone;
-      const baseZoneScale = 1 + z * 0.38;
-      const depthHpMul = [1.0, 1.32, 1.68, 1.95][roomIdx];
-      const depthDmgMul = [1.0, 1.12, 1.26, 1.35][roomIdx];
-      const depthSpdMul = [1.0, 1.06, 1.12, 1.16][roomIdx];
+      const baseZoneScale = 1 + z * 0.42;
+      const depthHpMul = [1.18, 1.55, 2.02, 2.45][roomIdx];
+      const depthDmgMul = [1.10, 1.26, 1.44, 1.58][roomIdx];
+      const depthSpdMul = [1.04, 1.10, 1.17, 1.22][roomIdx];
       const totalScale = baseZoneScale * depthHpMul;
 
       const rosters = [
@@ -807,6 +807,7 @@
     }
 
     resume() {
+      if (window.SceneFx) window.SceneFx.stop();
       this.visible = false;
       this.box.hidden = true;
       $('trip-panel').hidden = false;
