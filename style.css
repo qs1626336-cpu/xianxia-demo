@@ -1543,4 +1543,343 @@ html, body {
 @keyframes appear{from{opacity:0;transform:scale(.75) translateY(15px)}}
 @container(max-height:520px){.relic{grid-template-columns:36% 1fr;padding:3px 12px 3px 0}.relic canvas{max-height:53cqh}.relic p{font-size:13px;line-height:1.55}.relic h3{margin:5px 0}.relic aside,.relic small{font-size:12px}.relic aside{padding-top:5px}}
 
+/* ==========================================================================
+   万仙阁三境 · 全屏独立休整场景 + 下方/右侧浮窗 + 暗色不可选区分 + 4 室探索进度条
+   ========================================================================== */
+#estate{
+  position:absolute;inset:0;z-index:26;
+  display:block;overflow:hidden;
+  background:#07111c;
+  font:14px/1.45 "Microsoft YaHei",sans-serif;
+  color:#e8e6d6;
+}
+#estate[hidden]{display:none !important}
+#estate:before{display:none}
+#estate .dock-scroll,#estate .dock-scroll *{touch-action:pan-y !important}
+
+/* Layer 1: 全屏独立像素场景画布 */
+.scene-bg{
+  position:absolute;inset:0;z-index:1;overflow:hidden;
+  background-color:#07111c;
+}
+.scene-bg.scene-img{
+  background-size:cover;background-position:center;
+  image-rendering:pixelated;
+}
+.scene-bg.scene-moon{
+  background:radial-gradient(circle at 30% 25%,#163344aa,transparent 55%),url("moon.png") center/cover;
+  image-rendering:pixelated;
+}
+.scene-hall-bg .hall.hall-full{
+  position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;
+  border:none;box-shadow:none;
+  background-size:100% 300%;
+  background-repeat:no-repeat;
+}
+.scene-hall-bg .hall.hall-full .clerk{width:clamp(76px,11.5vw,138px);left:11%;bottom:26%;clip-path:none}
+.scene-hall-bg .hall.hall-full .buyer{width:clamp(76px,11.5vw,138px);left:31%;bottom:24%}
+.scene-hall-bg .hall.hall-full .speech{left:34%;top:18%;z-index:5}
+.scene-hall-bg .hall.hall-full .shop-sign{top:52px;right:2.5%;font-size:clamp(14px,1.8vw,22px)}
+.scene-hall-bg .hall.hall-full .gain{left:14%;top:36%}
+.scene-hall-bg .hall.hall-full .coin{left:35%;top:54%}
+.scene-hall-bg .hall.hall-full .parcel{left:22%;top:50%}
+
+.scene-vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 35% 42%,transparent 28%,rgba(4,10,18,0.68) 100%);
+}
+.scene-vignette.right-fade{
+  background:linear-gradient(90deg,rgba(4,10,18,0.12) 0%,rgba(4,10,18,0.28) 44%,rgba(4,11,20,0.82) 72%,rgba(4,11,20,0.92) 100%);
+}
+.scene-vignette.bottom-fade{
+  background:linear-gradient(180deg,rgba(4,10,18,0.22) 0%,rgba(4,10,18,0.15) 36%,rgba(4,11,20,0.82) 68%,rgba(4,11,20,0.94) 100%);
+}
+.sparks.cyan i{background:#80f6ff;box-shadow:0 0 6px #5de8ff}
+.sparks.violet i{background:#d79eff;box-shadow:0 0 6px #b870ff}
+
+/* Layer 2: 顶部细长悬浮信息与场景切换浮标 */
+.scene-top-bar{
+  position:absolute;top:10px;left:12px;right:12px;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 12px;
+  background:rgba(7,18,28,0.84);
+  border:1px solid rgba(210,172,108,0.45);
+  box-shadow:0 6px 22px rgba(0,0,0,0.55);
+  backdrop-filter:blur(4px);
+}
+.stb-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.stb-title{font:bold clamp(15px,1.9vw,22px) KaiTi,serif;color:#ffebc0;letter-spacing:.1em;white-space:nowrap}
+.stb-meta{font-size:12px;color:#a8c8c5;white-space:nowrap}
+.stb-money{font-size:13px;font-weight:bold;color:#ffd874;background:rgba(36,28,12,0.72);border:1px solid rgba(235,192,104,0.45);padding:2px 9px;border-radius:2px;white-space:nowrap}
+.stb-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.scene-pill{
+  font:12px "Microsoft YaHei",sans-serif;cursor:pointer;
+  padding:5px 11px;border-radius:2px;
+  color:#d8e3db;background:rgba(16,38,48,0.88);
+  border:1px solid rgba(138,168,162,0.42);
+  transition:border-color .14s,background .14s,color .14s;
+}
+.scene-pill:hover{border-color:#f0c678;color:#fff4cc;background:rgba(28,62,68,0.95)}
+.scene-pill.chosen{
+  background:linear-gradient(180deg,#25544d,#163835);
+  border-color:#f4cb7a;color:#fff3bf;font-weight:bold;
+  box-shadow:0 0 10px rgba(244,203,122,0.32),inset 0 -2px #f4cb7a;
+}
+
+/* Layer 3: 下方 / 右侧 / 居中 悬浮交互浮窗 */
+.scene-dock{
+  position:absolute;z-index:8;box-sizing:border-box;
+  display:flex;flex-direction:column;gap:8px;
+  padding:12px 16px;
+  background:linear-gradient(155deg,rgba(10,27,36,0.90),rgba(5,15,24,0.94));
+  border:1px solid rgba(206,168,104,0.52);
+  box-shadow:0 12px 38px rgba(0,0,0,0.68),inset 0 1px 0 rgba(255,236,192,0.14);
+  backdrop-filter:blur(5px);
+}
+.scene-dock.dock-bottom{
+  left:14px;right:14px;bottom:12px;
+  max-height:min(66%,480px);
+}
+#estate[data-tab="home"] .scene-dock.dock-bottom{
+  max-height:210px;
+}
+#estate[data-tab="night"] .scene-dock.dock-bottom{
+  max-height:240px;
+}
+#estate[data-tab="market"] .scene-dock.dock-bottom{
+  max-height:calc(100% - 68px);
+}
+#estate[data-tab="routes"] .scene-dock.dock-bottom,
+#estate[data-tab="kit"] .scene-dock.dock-bottom{
+  max-height:calc(100% - 68px);
+}
+.scene-dock.dock-right{
+  top:60px;right:14px;bottom:12px;
+  width:min(540px,54%);
+}
+.scene-dock.dock-center{
+  left:50%;top:52%;transform:translate(-50%,-50%);
+  width:min(860px,92%);max-height:calc(100% - 76px);
+}
+.dock-intro{margin:0;font-size:12.5px;color:#bdd5d2;line-height:1.4}
+.dock-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:3px;scrollbar-width:thin}
+.dock-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid rgba(196,162,102,0.34);padding-top:8px;margin-top:2px;
+}
+.dock-foot small{color:#a8bebc;font-size:11.5px;max-width:52%}
+.dock-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* 通用按钮与【可用 vs 不可选暗色】强烈视觉区分 */
+.scene-dock button{
+  font:inherit;color:#efe5ca;
+  background:linear-gradient(155deg,#193b44,#0d2430);
+  border:1px solid #9c8860;padding:7px 14px;border-radius:3px;
+  cursor:pointer;transition:transform .12s,border-color .14s,box-shadow .14s,background .14s;
+}
+.scene-dock button.can-act:not(:disabled){
+  border-color:#e8be6e;
+  background:linear-gradient(150deg,#1e454b,#0f2834);
+  box-shadow:0 0 0 1px rgba(232,190,110,0.16),0 4px 14px rgba(0,0,0,0.35);
+}
+.scene-dock button:not(:disabled):hover{
+  border-color:#ffe094;color:#fff8d6;
+  background:linear-gradient(150deg,#265459,#143440);
+  box-shadow:0 0 12px rgba(244,203,122,0.35);
+}
+.scene-dock button.chosen:not(:disabled){
+  border-color:#ffdb82;
+  background:linear-gradient(150deg,#25544a,#143534);
+  box-shadow:inset 0 -3px #f4ca72,0 0 12px rgba(124,255,190,0.22);
+}
+.scene-dock button.main:not(:disabled){
+  background:linear-gradient(180deg,#be4b2f,#8c2918);
+  border-color:#f6b472;color:#fff5d1;font-weight:bold;letter-spacing:.1em;padding:7px 22px;
+  box-shadow:0 4px 16px rgba(190,75,47,0.42);
+}
+.scene-dock button.main:not(:disabled):hover{
+  background:linear-gradient(180deg,#d45738,#9e311d);
+  box-shadow:0 0 16px rgba(246,180,114,0.55);
+}
+
+/* 明确沉暗的不可点击 / 未解锁 / 灵石不足样式 */
+.scene-dock button:disabled,
+.scene-dock button.is-disabled,
+.scene-dock button.locked,
+.sealed-card{
+  background:linear-gradient(155deg,#0d131b,#070b11) !important;
+  border-color:#262f3b !important;
+  color:#64707e !important;
+  box-shadow:inset 0 0 14px rgba(0,0,0,0.55) !important;
+  cursor:not-allowed !important;
+  opacity:1 !important;
+}
+.scene-dock button:disabled strong,
+.scene-dock button.locked strong,
+.sealed-card strong{color:#778494 !important}
+.scene-dock button:disabled small,
+.scene-dock button.locked small{color:#556170 !important}
+.scene-dock button:disabled .px-ico,
+.scene-dock button.locked .px-ico,
+.scene-dock button:disabled .view{
+  filter:grayscale(0.92) brightness(0.48) contrast(0.95);
+}
+.scene-dock button.is-owned:disabled{
+  background:linear-gradient(155deg,#102226,#091419) !important;
+  border-color:#2d5652 !important;
+}
+.scene-dock button.is-owned:disabled strong{color:#7fb5a8 !important}
+.scene-dock button.is-owned:disabled .px-ico{filter:grayscale(0.35) brightness(0.75)}
+
+/* 状态角标 Pill（一眼分清可点与不可点） */
+.state-tag{
+  display:inline-block;margin-top:6px;padding:2px 7px;border-radius:2px;
+  font-size:11px;font-weight:bold;letter-spacing:.04em;
+}
+.state-buy{background:#2d4f38;color:#9affc5;border:1px solid #66e09e}
+.state-active{background:#4f3e19;color:#ffe694;border:1px solid #f0c262}
+.state-done{background:#182b30;color:#7ca8a4;border:1px solid #35585c}
+.state-locked{background:#161b24;color:#778394;border:1px solid #2e3745}
+.state-sealed{background:#211428;color:#b88ad6;border:1px solid #593570}
+
+/* 像素图标卡片与网格布局 */
+.px-ico{display:block;flex:0 0 auto;image-rendering:pixelated;border-radius:2px;background:rgba(3,10,18,0.58);border:1px solid rgba(190,164,116,0.28);padding:2px}
+.px-ico.px-weapon{width:54px;height:40px}
+.card-top{display:flex;align-items:center;gap:10px;min-width:0}
+.card-top>div{min-width:0;flex:1}
+.scene-dock .wares{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}
+.scene-dock .wares.three{grid-template-columns:repeat(3,1fr)}
+.scene-dock .wares.brew-grid,.scene-dock .wares.up-grid{grid-template-columns:repeat(2,1fr)}
+.scene-dock .wares.market-grid{grid-template-columns:repeat(4,1fr)}
+.scene-dock .wares button.item,.scene-dock .wares article{
+  padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;
+}
+.scene-dock .wares strong{font:bold 15px KaiTi,serif;color:#ffe4ae;display:block;line-height:1.25}
+.scene-dock .wares strong .qty{font:bold 12px sans-serif;color:#8cffcb;margin-left:4px}
+.scene-dock .wares small{display:block;font-size:11.5px;color:#b6cecc;margin-top:2px;line-height:1.35}
+.scene-dock .view{height:76px;margin:-4px -4px 6px;background:url("shops.png") center top/100% 300%;image-rendering:pixelated;border:1px solid rgba(206,168,104,0.35)}
+.scene-dock .view.lv1{background-position:center}.scene-dock .view.lv2{background-position:bottom}
+
+/* 材料栏（带像素图标） */
+.scene-dock .ledger{
+  display:flex;flex-wrap:wrap;gap:8px;padding:7px 10px;
+  background:rgba(3,13,22,0.72);border:1px solid rgba(140,178,176,0.24);border-radius:3px;
+}
+.mat-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#d6e5e0}
+.mat-chip .px-ico{width:22px;height:22px;padding:1px;border-color:rgba(255,255,255,0.14)}
+.mat-chip em{font-style:normal;color:#b7d1ce}
+.mat-chip b{color:var(--ink);font-size:13px}
+
+/* 修炼筑基行 */
+.ascend-row{margin:6px 0}
+.ascend-btn{width:100%}
+.skill-card-bar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  padding:6px 10px;margin-top:4px;font-size:12px;color:#d8e6de;
+  background:rgba(6,19,28,0.74);border:1px solid rgba(164,196,190,0.25);border-radius:2px;
+}
+.skill-card-bar span{background:#122d37;padding:1px 7px;border-radius:2px;border:1px solid #48777c;color:#93ffd0}
+.skill-card-bar small{color:#8faea9}
+
+/* 地图选境真实像素风景预览卡 */
+.route-art{
+  position:relative;height:112px;margin:-4px -4px 6px;border-radius:2px;overflow:hidden;
+  background-size:cover;background-position:center;image-rendering:pixelated;
+  border:1px solid rgba(218,182,116,0.45);
+}
+.route-badge{
+  position:absolute;top:6px;left:6px;padding:2px 7px;font-size:10.5px;font-weight:bold;
+  background:rgba(5,16,24,0.85);color:#ffe49e;border:1px solid rgba(235,196,118,0.55);border-radius:2px;
+}
+.route-lock-veil{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(6,10,16,0.68);color:#9aa6b5;font:bold 15px KaiTi,serif;letter-spacing:.2em;
+}
+.route-item.locked .route-art{filter:grayscale(0.92) brightness(0.45);border-color:#2c3542}
+
+/* 整备页符箓行 */
+.scene-dock .seals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
+.seal-btn{display:flex !important;align-items:center;gap:6px;padding:6px 8px !important;text-align:left}
+.seal-btn b{display:block;font-size:12px;color:#ffe6b5}
+.seal-btn small{display:block;font-size:10px;color:#9dbdb8}
+.seal-btn.locked b{color:#6e7b8a}
+.kit-seal-tip{margin:4px 0 0;font-size:12px;color:#c2dad4}
+
+/* 黑市两段货架 & 4 件封印奇宝吊胃口展示 */
+.shelf-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:6px 0 4px;padding:3px 2px;
+  font-size:12px;font-weight:bold;color:#ffdfa0;
+  border-bottom:1px solid rgba(212,174,108,0.32);
+}
+.shelf-head small{font-weight:normal;color:#9dbbb8;font-size:11px}
+.shelf-head.sealed-head{margin-top:10px;color:#d6a4ff;border-bottom-color:rgba(176,122,224,0.38)}
+.sealed-card{
+  position:relative;padding:9px;border-radius:3px;border:1px solid #352745 !important;
+  display:flex;flex-direction:column;justify-content:space-between;gap:4px;overflow:hidden;
+}
+.sealed-card:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(-35deg,transparent 0 12px,rgba(148,96,204,0.05) 12px 14px);
+}
+.sealed-ribbon{
+  position:absolute;top:5px;right:6px;font-size:10px;padding:1px 6px;
+  background:rgba(48,24,68,0.88);color:#c79ef0;border:1px solid rgba(154,102,208,0.45);border-radius:2px;
+}
+.sealed-price{color:#9a82b0 !important;font-size:10.5px !important}
+.sealed-desc{color:#7c8696 !important;font-size:11px !important;line-height:1.3}
+.sealed-skills{color:#8f7ca6 !important;font-size:10.5px !important}
+
+/* 多房间探索顶部进度条（不遮挡 Boss 血条与顶部 HUD） */
+.room-tracker{
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:15;
+  display:flex;align-items:center;gap:4px;padding:4px 10px;
+  background:rgba(6,18,28,0.82);border:1px solid rgba(138,208,196,0.42);
+  border-radius:14px;pointer-events:none;
+  box-shadow:0 4px 14px rgba(0,0,0,0.45);
+}
+.room-tracker[hidden]{display:none !important}
+.rt-node{
+  display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:1px 7px;border-radius:10px;
+  color:#6c7d88;background:rgba(12,24,34,0.75);border:1px solid rgba(90,112,126,0.3);
+}
+.rt-node i{font-style:normal;font-weight:bold;font-size:10px;opacity:.85}
+.rt-node.rt-now{color:#fff6cc;background:rgba(44,98,84,0.92);border-color:#ffdb78;box-shadow:0 0 8px rgba(255,219,120,0.4)}
+.rt-node.rt-done{color:#8dffca;background:rgba(20,58,52,0.85);border-color:#4ec995}
+.rt-node.rt-seen{color:#a8cad8;border-color:#4b7688}
+.rt-sep{color:#5e7c85;font-size:12px}
+
+/* 手机横屏与小屏精准适配 */
+@media(max-height:520px),(max-width:960px){
+  .scene-top-bar{top:6px;left:8px;right:8px;padding:4px 8px;gap:5px}
+  .stb-title{font-size:14px}
+  .stb-meta,.stb-money{font-size:11px;padding:1px 6px}
+  .scene-pill{padding:3px 7px;font-size:11px}
+  .scene-dock{padding:8px 10px;gap:5px}
+  .scene-dock.dock-bottom{left:8px;right:8px;bottom:6px;max-height:calc(100% - 48px)}
+  #estate[data-tab="home"] .scene-dock.dock-bottom{max-height:142px}
+  #estate[data-tab="night"] .scene-dock.dock-bottom{max-height:158px}
+  .scene-dock.dock-right{top:44px;right:8px;bottom:6px;width:min(460px,57%)}
+  .dock-intro{font-size:11px}
+  .scene-dock .wares{gap:5px;margin:4px 0}
+  .scene-dock .wares.market-grid{grid-template-columns:repeat(2,1fr)}
+  .scene-dock .wares button.item,.scene-dock .wares article,.sealed-card{padding:6px 7px}
+  .scene-dock .wares strong{font-size:13px}
+  .scene-dock .wares small{font-size:10.5px}
+  .route-art{height:70px}
+  .scene-dock .view{height:48px}
+  .scene-dock .seals{grid-template-columns:repeat(5,1fr);gap:4px}
+  .seal-btn{padding:4px 5px !important;gap:4px}
+  .seal-btn .px-ico{width:22px;height:22px}
+  .dock-foot{padding-top:5px}
+  .scene-dock button{padding:5px 10px;font-size:11.5px}
+  .scene-dock button.main{padding:5px 14px}
+  .room-tracker{top:42px;padding:2px 7px;gap:3px}
+  .rt-node{font-size:10px;padding:1px 5px}
+  .scene-hall-bg .hall.hall-full .clerk{width:68px;bottom:34%}
+  .scene-hall-bg .hall.hall-full .buyer{width:68px;bottom:32%}
+  .scene-hall-bg .hall.hall-full .shop-sign{top:42px}
+}
+
+
 

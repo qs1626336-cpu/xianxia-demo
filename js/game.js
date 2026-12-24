@@ -1512,14 +1512,14 @@
       });
       document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
       document.addEventListener('touchmove', e => {
-        if (e.target && e.target.closest && e.target.closest('.codex-body')) return;
+        if (e.target && e.target.closest && e.target.closest('.codex-body, .dock-scroll')) return;
         if (e.touches && e.touches.length > 1) {
           e.preventDefault();
         }
       }, { passive: false });
       let lastTouchEndAt = 0;
       document.addEventListener('touchend', e => {
-        if (e.target && e.target.closest && e.target.closest('.codex-body')) return;
+        if (e.target && e.target.closest && e.target.closest('.codex-body, .dock-scroll')) return;
         const now = performance.now();
         // 阻止 iOS Safari / 微信内置浏览器快速连续点击触发页面放大
         if (now - lastTouchEndAt <= 340) {
